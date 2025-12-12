@@ -181,12 +181,12 @@ const WhySeekwise = () => {
                       <h3 className="text-3xl font-display font-bold leading-tight mb-6 text-black">
                         Combine latest LLMs with your data to get insights that matter
                       </h3>
-                      <p className="text-lg text-gray-700 mb-8 max-w-lg">
+                      <p className="text-lg text-gray-700 mb-2 max-w-lg">
                         Generic AI tools don't know your business and therefore cannot give meaningful insights. Seekwise combines cutting-edge LLMs with RAG technology to give you answers that actually matter, powered by your own data.
                         <br /><br />
                         <b>Ask anything. Get instant, accurate insights from your documents.</b>
                       </p>
-                      <ul className="space-y-4">
+                      <ul>
                         <li className="flex items-center text-gray-800">
                           <span className="text-green-600 mr-3 text-xl">✓</span>
                           <span>Integrate → Ask → Act. No searching required.</span>
@@ -284,15 +284,15 @@ const WhySeekwise = () => {
                       <h3 className="text-3xl font-display font-bold leading-tight mb-6 text-black">
                         Work drafted directly in your documents for your review
                       </h3>
-                      <p className="text-lg text-gray-700 mb-8 max-w-lg">
+                      <p className="text-lg text-gray-700 mb-4 max-w-lg">
                         AI agents integrate directly into your documents and prepare drafts, edit documents and complete work ready for your review.
                         Review or refine AI-generated content before finalizing, saving you time while maintaining quality control.
                         <br /><br />
                         <b>No more copying and pasting chat into documents.
-                          <br /><br />
+                          <br />
                           No more uploading and downloading files into chat.</b>
                       </p>
-                      <ul className="space-y-4">
+                      <ul>
                         <li className="flex items-center text-gray-800">
                           <span className="text-green-600 mr-3 text-xl">✓</span>
                           <span>Pre-Drafted Content & Documents</span>
@@ -449,12 +449,12 @@ const WhySeekwise = () => {
                       <h3 className="text-3xl font-display font-bold leading-tight mb-6 text-black">
                         Run multiple AI chats in parallel for 10x productivity
                       </h3>
-                      <p className="text-lg text-gray-700 mb-8 max-w-lg">
+                      <p className="text-lg text-gray-700 mb-4 max-w-lg">
                         Boost your productivity by handling multiple tasks and queries at once across different projects and workflows. Manage multiple conversations simultaneously without losing context.
                         <br /><br />
                         <b>No more waiting for the AI chat to reply.</b>
                       </p>
-                      <ul className="space-y-4">
+                      <ul>
                         <li className="flex items-center text-gray-800">
                           <span className="text-green-600 mr-3 text-xl">✓</span>
                           <span>Simultaneous Multi-Thread Conversations</span>
@@ -559,13 +559,13 @@ const WhySeekwise = () => {
                       <h3 className="text-3xl font-display font-bold leading-tight mb-6 text-black">
                         Schedule AI chats to run automatically, any time of the day
                       </h3>
-                      <p className="text-lg text-gray-700 mb-8 max-w-lg">
+                      <p className="text-lg text-gray-700 mb-4 max-w-lg">
                         Set up automated chat sessions that run on your schedule. Have all your reports ready when you are.
 
                         <br /><br />
                         <b>Want the day's market trends summarised for 9am? You got it.</b>
                       </p>
-                      <ul className="space-y-4">
+                      <ul>
                         <li className="flex items-center text-gray-800">
                           <span className="text-green-600 mr-3 text-xl">✓</span>
                           <span>Flexible Scheduling System</span>
