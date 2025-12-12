@@ -75,12 +75,14 @@ const Navbar = () => {
               Home
             </a>
             <a 
-              href="https://app.seekwise.io" 
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#" 
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTop();
+              }}
               className="bg-pulse-500 hover:bg-pulse-600 text-white font-medium py-2 px-6 rounded-full transition-all duration-300"
             >
-              Get Started for Free
+              Subscribe to Updates
             </a>
           </nav>
 
@@ -134,16 +136,16 @@ const Navbar = () => {
               Home
             </a>
             <a 
-              href="https://app.seekwise.io" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-pulse-500 hover:bg-pulse-600 text-white font-medium py-3 px-6 w-full text-center rounded-lg transition-all duration-300" 
-              onClick={() => {
+              href="#" 
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTop();
                 setIsMenuOpen(false);
                 document.body.style.overflow = '';
               }}
+              className="bg-pulse-500 hover:bg-pulse-600 text-white font-medium py-3 px-6 w-full text-center rounded-lg transition-all duration-300" 
             >
-              Get Started for Free
+              Subscribe to Updates
             </a>
           </nav>
         </div>

@@ -178,7 +178,7 @@ const WhySeekwise = () => {
                 <div className="w-full md:w-[60%] bg-white relative">
                   <div className="relative z-10 p-8 md:p-12 h-full flex items-center md:items-center">
                     <div>
-                      <h3 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold leading-tight mb-6 text-black">
+                      <h3 className="text-3xl font-display font-bold leading-tight mb-6 text-black">
                         Combine latest LLMs with your data to get insights that matter
                       </h3>
                       <p className="text-lg text-gray-700 mb-8 max-w-lg">
@@ -281,7 +281,7 @@ const WhySeekwise = () => {
                 <div className="w-full md:w-[60%] bg-white relative">
                   <div className="relative z-10 p-8 md:p-12 h-full flex items-center md:items-center">
                     <div>
-                      <h3 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold leading-tight mb-6 text-black">
+                      <h3 className="text-3xl font-display font-bold leading-tight mb-6 text-black">
                         Work drafted directly in your documents for your review
                       </h3>
                       <p className="text-lg text-gray-700 mb-8 max-w-lg">
@@ -289,8 +289,8 @@ const WhySeekwise = () => {
                         Review or refine AI-generated content before finalizing, saving you time while maintaining quality control.
                         <br /><br />
                         <b>No more copying and pasting chat into documents.
-                        <br /><br />
-                           No more uploading and downloading files into chat.</b>
+                          <br /><br />
+                          No more uploading and downloading files into chat.</b>
                       </p>
                       <ul className="space-y-4">
                         <li className="flex items-center text-gray-800">
@@ -446,11 +446,11 @@ const WhySeekwise = () => {
                 <div className="w-full md:w-[60%] bg-white relative">
                   <div className="relative z-10 p-8 md:p-12 h-full flex items-center md:items-center">
                     <div>
-                      <h3 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold leading-tight mb-6 text-black">
+                      <h3 className="text-3xl font-display font-bold leading-tight mb-6 text-black">
                         Run multiple AI chats in parallel for 10x productivity
                       </h3>
                       <p className="text-lg text-gray-700 mb-8 max-w-lg">
-                        Boost your productivity by handling multiple tasks and queries at once across different projects and workflows. Manage multiple conversations simultaneously without losing context. 
+                        Boost your productivity by handling multiple tasks and queries at once across different projects and workflows. Manage multiple conversations simultaneously without losing context.
                         <br /><br />
                         <b>No more waiting for the AI chat to reply.</b>
                       </p>
@@ -510,8 +510,8 @@ const WhySeekwise = () => {
                       {['Research market trends', 'Analyze Q4 reports', 'Draft proposal', 'Review contracts', 'Update dashboard'].map((task, index) => (
                         <div key={index} className="flex items-center gap-3">
                           <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${completedTasks.includes(index)
-                              ? 'bg-green-500 border-green-500'
-                              : 'border-gray-300'
+                            ? 'bg-green-500 border-green-500'
+                            : 'border-gray-300'
                             }`}>
                             {completedTasks.includes(index) && (
                               <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -556,7 +556,7 @@ const WhySeekwise = () => {
                 <div className="w-full md:w-[60%] bg-white relative">
                   <div className="relative z-10 p-8 md:p-12 h-full flex items-center md:items-center">
                     <div>
-                      <h3 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold leading-tight mb-6 text-black">
+                      <h3 className="text-3xl font-display font-bold leading-tight mb-6 text-black">
                         Schedule AI chats to run automatically, any time of the day
                       </h3>
                       <p className="text-lg text-gray-700 mb-8 max-w-lg">

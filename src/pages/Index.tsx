@@ -73,10 +73,10 @@ const Index = () => {
         <SeekwiseWhy />
         <SeekwiseSpecs />
         <SeekwiseHowItWorks />
-        <SeekwiseGetStarted />
+        {/* <SeekwiseGetStarted /> */}
         <SeekwiseFeatures />
         <SeekwiseComparison />
-        <SeekwisePricing />
+        {/* <SeekwisePricing /> */}
         <SeekwiseFAQ />
         {/* <DetailsSection /> */}
         {/* <ImageShowcaseSection /> */}

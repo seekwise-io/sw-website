@@ -12,10 +12,10 @@ const SeekwiseFAQ = () => {
     const [visibleCards, setVisibleCards] = useState<Set<number>>(new Set());
 
     const faqs: FAQItem[] = [
-        {
-            question: "How do I get started?",
-            answer: "Select a plan and sign up for an account. The free plan includes all features for you to try out. Simply upload some documents or integrate Google Workspace at the click of a button. Then you can start chatting about your documents or get started drafting/editing documents immediately in the chat interface."
-        },
+        // {
+        //     question: "How do I get started?",
+        //     answer: "Select a plan and sign up for an account. The free plan includes all features for you to try out. Simply upload some documents or integrate Google Workspace at the click of a button. Then you can start chatting about your documents or get started drafting/editing documents immediately in the chat interface."
+        // },
         {
             question: "What is RAG and how does Seekwise use it?",
             answer: "RAG (Retrieval-Augmented Generation) is a technology that combines the power of large language models with your own documents and data. Seekwise uses RAG to provide accurate, context-aware responses by retrieving relevant information from your documents before generating answers. This ensures the AI has access to your specific knowledge base, making responses more accurate and relevant to your business."
@@ -40,26 +40,26 @@ const SeekwiseFAQ = () => {
             question: "How does Seekwise compare to ChatGPT or other AI tools?",
             answer: "While ChatGPT and similar tools are great for general conversations, Seekwise is specifically built for enterprise use. We offer features like enterprise RAG systems, 24/7 background agents, parallel conversations, scheduled tasks, and shared document workspaces that aren't available in consumer AI tools. We're designed to be a complete AI operations platform, not just a chat interface."
         },
-        {
-            question: "What's included in the free plan?",
-            answer: "The free plan includes access to all features: LLM chat interface, RAG system, document uploads, web search integration and more. It's perfect for individuals and small teams who want to try Seekwise and see how it can help their workflow."
-        },
-        {
-            question: "What are the different limits in the plans?",
-            answer: "Each plan has three main limits: processing pages, file storage, and deep conversations. Processing pages refers to the number of document pages that can be processed per month when files are uploaded or updated. File storage is the total number of files you can upload and store in your account. Deep conversations are multi-turn interactions that include asking questions about your documents, generating reports, and general chat conversations."
-        },
-        {
-            question: "How quickly can I get started?",
-            answer: "You can get started in minutes! Simply sign up for a free account, upload your documents, and start asking questions. There's no complex setup or configuration required. Our AI will automatically index your documents and be ready to help. For Enterprise customers, we offer custom onboarding and training to ensure a smooth integration."
-        },
+        // {
+        //     question: "What's included in the free plan?",
+        //     answer: "The free plan includes access to all features: LLM chat interface, RAG system, document uploads, web search integration and more. It's perfect for individuals and small teams who want to try Seekwise and see how it can help their workflow."
+        // },
+        // {
+        //     question: "What are the different limits in the plans?",
+        //     answer: "Each plan has three main limits: processing pages, file storage, and deep conversations. Processing pages refers to the number of document pages that can be processed per month when files are uploaded or updated. File storage is the total number of files you can upload and store in your account. Deep conversations are multi-turn interactions that include asking questions about your documents, generating reports, and general chat conversations."
+        // },
+        // {
+        //     question: "How quickly can I get started?",
+        //     answer: "You can get started in minutes! Simply sign up for a free account, upload your documents, and start asking questions. There's no complex setup or configuration required. Our AI will automatically index your documents and be ready to help. For Enterprise customers, we offer custom onboarding and training to ensure a smooth integration."
+        // },
         {
             question: "Do I need technical knowledge to use Seekwise?",
             answer: "Not at all! Seekwise is designed to be intuitive and user-friendly. You can interact with it using natural language - just ask questions or give instructions as you would to a colleague. No coding or technical expertise is required."
         },
-        {
-            question: "Can I cancel or change my plan anytime?",
-            answer: "Yes, you have complete flexibility. You can upgrade, downgrade, or cancel your subscription at any time. Changes take effect at the end of your current billing period. There are no long-term contracts or cancellation fees."
-        }
+        // {
+        //     question: "Can I cancel or change my plan anytime?",
+        //     answer: "Yes, you have complete flexibility. You can upgrade, downgrade, or cancel your subscription at any time. Changes take effect at the end of your current billing period. There are no long-term contracts or cancellation fees."
+        // }
     ];
 
     useEffect(() => {
