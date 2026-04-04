@@ -38,7 +38,8 @@
       --shadow-lg:0 20px 60px rgba(10,22,40,0.10), 0 4px 16px rgba(10,22,40,0.06);
     }
 
-    html { scroll-behavior: smooth; }
+    /* auto: avoids browser smooth-scroll interpolation on wheel/trackpad (esp. scrolling up) */
+    html { scroll-behavior: auto; }
     body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 
     /* ─── Nav ──────────────────────────────────────────────── */
@@ -58,7 +59,7 @@
     .nav-links a { color: rgba(255,255,255,0.72); font-size: 13px; font-weight: 500; text-decoration: none; transition: color 0.18s; }
     .nav-links a:hover { color: #fff; }
     .nav-right { display: flex; align-items: center; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.18s; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.18s; }
     .btn-ghost { color: rgba(255,255,255,0.75); background: transparent; }
     .btn-ghost:hover { color: #fff; }
     .btn-cyan { background: var(--cyan); color: #fff; box-shadow: 0 2px 10px rgba(6,182,212,0.38); }
@@ -447,12 +448,51 @@
     .hiw-sticky {
       position: sticky; top: 0;
       height: 100vh; overflow: hidden;
-      display: flex; align-items: center;
-      padding: 60px 48px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      padding: 100px 48px 32px;
+      box-sizing: border-box;
     }
-    .hiw-inner { max-width: 1100px; margin: 0 auto; width: 100%; }
-    .hiw-header { margin-bottom: 20px; }
-    .hiw-layout { display: grid; grid-template-columns: 360px 1fr; gap: 48px; align-items: start; }
+    .hiw-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .hiw-header {
+      flex-shrink: 0;
+      margin-bottom: 20px;
+    }
+    .hiw-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .hiw-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 48px;
+      align-items: start;
+      grid-template-rows: auto auto;
+      flex: 1;
+      min-height: 0;
+    }
+    .hiw-steps-col { grid-column: 1; grid-row: 1; min-width: 0; }
+    .hiw-visual {
+      position: relative;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      min-width: 0;
+      min-height: 0;
+      align-self: stretch;
+    }
+    .hiw-pips { grid-column: 1; grid-row: 2; margin-top: 24px; align-self: start; display: flex; gap: 6px; }
     .hiw-steps { display: flex; flex-direction: column; }
     .hiw-step { padding: 10px 16px; border-radius: 12px; cursor: pointer; display: flex; gap: 16px; transition: background 0.25s; }
     .hiw-step:hover { background: var(--surface); }
@@ -468,14 +508,48 @@
     .step-text p { font-size: 12px; color: var(--muted); line-height: 1.55; }
     .step-div { height: 10px; width: 1px; background: var(--border); margin-left: 30px; }
 
-    .hiw-pips { display: flex; gap: 6px; margin-top: 24px; }
     .hiw-pip { flex: 1; height: 3px; border-radius: 3px; background: var(--border); overflow: hidden; cursor: pointer; }
-    .hiw-pip-fill { height: 100%; width: 0%; background: var(--cyan); border-radius: 3px; transition: width 0.05s linear; }
+    .hiw-pip-fill { height: 100%; width: 0%; background: var(--cyan); border-radius: 3px; /* no width transition — avoids extra work while scrubbing 500vh section */ }
+    .hiw-panel {
+      position: absolute;
+      inset: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition:
+        opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.5s;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hiw-panel.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+      z-index: 1;
+    }
+    .vis-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transition: box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-    .hiw-visual { position: relative; }
-    .hiw-panel { opacity: 0; visibility: hidden; position: absolute; top: 0; left: 0; right: 0; transition: opacity 0.4s ease, visibility 0.4s ease; pointer-events: none; }
-    .hiw-panel.active { opacity: 1; visibility: visible; position: relative; pointer-events: auto; }
-    .vis-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .hiw-panel {
+        transition: opacity 0.2s ease, visibility 0.2s;
+        transform: none !important;
+      }
+      .hiw-panel.active { transform: none !important; }
+      .hiw-step.active { animation: none !important; }
+    }
     .vis-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
     .vis-title { font-size: 13px; font-weight: 700; color: var(--navy); }
     .vis-badge { font-size: 11px; font-weight: 600; padding: 4px 11px; border-radius: 100px; background: #e0f7fa; color: var(--cyan-2); border: 1px solid var(--cyan-3); }
@@ -565,7 +639,6 @@
     .modules-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan-2); margin-bottom: 32px; display: block; }
     .modules-carousel-wrap { overflow: hidden; margin: 0 -10vw; position: relative; -webkit-mask-image: linear-gradient(to right, transparent 0, black 120px, black calc(100% - 120px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, black 120px, black calc(100% - 120px), transparent 100%); mask-size: 100% 100%; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; }
     .modules-carousel-track { display: flex; flex-wrap: nowrap; gap: 0; animation: modules-carousel-scroll 50s linear infinite; width: max-content; }
-    .modules-carousel-track:hover { animation-play-state: paused; }
     .carousel-set { display: flex; flex-shrink: 0; gap: 28px; padding-left: 10vw; padding-right: 10vw; }
     .carousel-set:first-of-type { padding-right: 14px; } .carousel-set:last-of-type { padding-left: 14px; }
     @keyframes modules-carousel-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
@@ -596,14 +669,25 @@
 
     /* ─── CTA ──────────────────────────────────────────────── */
     .cta-wrap { padding: 80px 32px 100px; background: var(--surface); }
-    .cta-card { max-width: 1060px; margin: 0 auto; background: var(--navy); border-radius: 24px; padding: 88px 80px; display: grid; grid-template-columns: 1fr auto; gap: 72px; align-items: center; position: relative; overflow: hidden; box-shadow: 0 32px 80px rgba(10,22,40,0.18), 0 8px 24px rgba(10,22,40,0.10); }
+    .cta-card { max-width: 1060px; margin: 0 auto; background: var(--navy); border-radius: 24px; padding: 88px 80px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: start; position: relative; overflow: hidden; box-shadow: 0 32px 80px rgba(10,22,40,0.18), 0 8px 24px rgba(10,22,40,0.10); }
     .cta-card::before { content: ''; position: absolute; right: -60px; top: -80px; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 65%); pointer-events: none; }
     .cta-card h2 { font-size: clamp(30px, 3.5vw, 46px); color: #fff; letter-spacing: -2px; line-height: 1.1; margin-bottom: 12px; }
     .cta-card p { font-size: 16px; color: rgba(255,255,255,0.4); line-height: 1.65; }
-    .cta-right { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; flex-shrink: 0; }
-    .btn-cta { background: var(--cyan); color: #fff; padding: 15px 36px; font-size: 15px; font-weight: 700; border-radius: 10px; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 20px rgba(6,182,212,0.38); transition: all 0.2s; }
+    .cta-right { display: flex; flex-direction: column; gap: 14px; align-items: stretch; flex-shrink: 0; min-width: 0; width: 100%; }
+    .cta-form { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+    .cta-label { display: block; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.92); margin-bottom: 6px; }
+    .cta-opt { font-weight: 500; color: rgba(255,255,255,0.45); }
+    .cta-form input,
+    .cta-form textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 15px; font-family: inherit; color: #fff; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; transition: border-color 0.18s, box-shadow 0.18s; }
+    .cta-form textarea { resize: vertical; min-height: 88px; line-height: 1.5; }
+    .cta-form input::placeholder,
+    .cta-form textarea::placeholder { color: rgba(255,255,255,0.35); }
+    .cta-form input:focus,
+    .cta-form textarea:focus { outline: none; border-color: rgba(6,182,212,0.55); box-shadow: 0 0 0 3px rgba(6,182,212,0.15); }
+    .btn-cta { background: var(--cyan); color: #fff; padding: 15px 36px; font-size: 15px; font-weight: 700; border-radius: 10px; text-decoration: none; box-shadow: 0 4px 20px rgba(6,182,212,0.38); transition: all 0.2s; }
     .btn-cta:hover { background: var(--cyan-2); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(6,182,212,0.5); }
-    .cta-note { font-size: 12px; color: rgba(255,255,255,0.22); }
+    button.btn-cta { border: none; cursor: pointer; font-family: inherit; width: 100%; }
+    .cta-note { font-size: 12px; color: rgba(255,255,255,0.22); text-align: center; }
 
     /* ─── Footer ───────────────────────────────────────────── */
     footer { background: #060e1e; padding: 56px 32px; }
@@ -617,28 +701,73 @@
 
     /* ─── Responsive ───────────────────────────────────────── */
     @media (max-width: 1024px) {
-      .hiw { height: auto; scroll-margin-top: 80px; }
-      .hiw-sticky { position: static; height: auto !important; overflow: visible !important; padding: 100px 32px 100px; }
-      .hiw-layout { grid-template-columns: 1fr; gap: 48px; }
-      .hiw-panel { position: relative !important; }
-      .hiw-panel:not(.active) { display: none; opacity: 1; visibility: visible; }
+      /* Same scroll-scrub track as desktop: page scroll drives steps until the last card is complete */
+      .hiw { height: 500vh; scroll-margin-top: 80px; }
+      .hiw-sticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 108px 32px 48px;
+      }
+      .hiw-body {
+        flex: 1;
+        min-height: 0;
+        justify-content: flex-start;
+      }
+      .hiw-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        row-gap: 14px;
+        column-gap: 14px;
+        flex: 0 1 auto;
+        align-content: start;
+        align-items: start;
+      }
+      .hiw-steps-col { grid-column: 1; grid-row: 1; }
+      .hiw-visual {
+        grid-column: 1;
+        grid-row: 2;
+        height: min(56vh, 540px);
+        min-height: 300px;
+        max-height: 540px;
+      }
+      .hiw-pips { grid-column: 1; grid-row: 3; margin-top: 8px; }
+      .hiw-step:not(.active) { display: none !important; }
+      .step-div { display: none !important; }
+      .hiw-step.active {
+        animation: hiwStepIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      @keyframes hiwStepIn {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
       .cap-grid { grid-template-columns: 1fr 1fr; }
       .mod-card { width: 320px; min-width: 320px; }
       .modules-carousel-wrap { margin: 0 -6vw; -webkit-mask-image: linear-gradient(to right, transparent 0, black 80px, black calc(100% - 80px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, black 80px, black calc(100% - 80px), transparent 100%); }
       .carousel-set { padding-left: 6vw; padding-right: 6vw; gap: 24px; }
       .problem-grid { grid-template-columns: 1fr; gap: 0; }
       .cta-card { grid-template-columns: 1fr; gap: 36px; padding: 52px 40px; }
-      .cta-right { align-items: flex-start; }
+      .cta-right { align-items: stretch; }
       .hero { height: auto; min-height: 100vh; padding: 80px 32px 80px; }
       .dashboard-section { padding: 60px 24px 80px; }
       .dash-stat-num { font-size: 48px; }
       .dash-stat-label { font-size: 14px; }
+      /* Comparison: equal thirds — Capability column is 1/3 width */
+      .comp-head,
+      .comp-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
     }
     @media (max-width: 640px) {
       .nav-links { display: none; }
       section { padding: 80px 20px; }
-      .hiw-sticky { padding: 90px 20px 90px; }
-      .comp-head, .comp-row { grid-template-columns: minmax(140px,1.8fr) minmax(130px,1fr) minmax(140px,1fr); min-width: 480px; }
+      .hiw-sticky { padding: 132px 20px 90px; }
+      .hiw-layout { gap: 12px; row-gap: 12px; }
+      .comp-head, .comp-row { min-width: 480px; }
       .comp-cell, .comp-hcell { padding: 13px 14px; font-size: 12px; }
       .cap-grid { grid-template-columns: 1fr; }
       .mod-card { width: 280px; min-width: 280px; }
@@ -662,7 +791,6 @@
         <li><a href="#comparison">vs TMS</a></li>
       </ul>
       <div class="nav-right">
-        <a href="#" class="btn btn-ghost">Sign in</a>
         <a href="#cta" class="btn btn-cyan">Request demo</a>
       </div>
     </nav>
@@ -833,8 +961,9 @@
           <span class="eyebrow">How it works</span>
           <h2 style="margin-bottom:0">Automations from RFQ to Revenue</h2>
         </div>
+        <div class="hiw-body">
         <div class="hiw-layout">
-          <div>
+          <div class="hiw-steps-col">
             <div class="hiw-steps">
               <div class="hiw-step active" data-step="0"><div class="step-n">1</div><div class="step-text"><h3>Email arrives in your inbox</h3><p>RFQs, rate sheets, invoices, and status requests are automatically classified and routed. Nothing requires manual triage.</p></div></div>
               <div class="step-div"></div>
@@ -845,13 +974,6 @@
               <div class="hiw-step" data-step="3"><div class="step-n">4</div><div class="step-text"><h3>Booking created, documents generated</h3><p>Acceptance triggers a booking. HBL, commercial invoice, and packing list pre-populated from verified data. No re-entry.</p></div></div>
               <div class="step-div"></div>
               <div class="hiw-step" data-step="4"><div class="step-n">5</div><div class="step-text"><h3>Every carrier invoice is audited</h3><p>Line-by-line match against contracted rates. Overcharges flagged, disputes drafted.</p></div></div>
-            </div>
-            <div class="hiw-pips">
-              <div class="hiw-pip" data-pip="0"><div class="hiw-pip-fill"></div></div>
-              <div class="hiw-pip" data-pip="1"><div class="hiw-pip-fill"></div></div>
-              <div class="hiw-pip" data-pip="2"><div class="hiw-pip-fill"></div></div>
-              <div class="hiw-pip" data-pip="3"><div class="hiw-pip-fill"></div></div>
-              <div class="hiw-pip" data-pip="4"><div class="hiw-pip-fill"></div></div>
             </div>
           </div>
 
@@ -951,6 +1073,15 @@
               </div>
             </div>
           </div>
+
+          <div class="hiw-pips">
+            <div class="hiw-pip" data-pip="0"><div class="hiw-pip-fill"></div></div>
+            <div class="hiw-pip" data-pip="1"><div class="hiw-pip-fill"></div></div>
+            <div class="hiw-pip" data-pip="2"><div class="hiw-pip-fill"></div></div>
+            <div class="hiw-pip" data-pip="3"><div class="hiw-pip-fill"></div></div>
+            <div class="hiw-pip" data-pip="4"><div class="hiw-pip-fill"></div></div>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -1152,14 +1283,14 @@
       <p class="lead">Your TMS handles accounting and compliance. The commercial workflow still runs on email and spreadsheets. That's where we operate.</p>
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;">
       <div class="comp-table" style="min-width:480px">
-        <div class="comp-head"><div class="comp-hcell">Capability</div><div class="comp-hcell">TMS (CargoWise, Magaya)</div><div class="comp-hcell ours">Seekwise</div></div>
-        <div class="comp-row"><div class="comp-cell">Read emails and extract RFQ fields</div><div class="comp-cell"><span class="crs">✗</span> Manual entry required</div><div class="comp-cell ours"><span class="chk">✓</span> Automatic extraction</div></div>
-        <div class="comp-row"><div class="comp-cell">Quote from a live carrier rate database</div><div class="comp-cell"><span class="prt">~</span> Module exists, usually empty</div><div class="comp-cell ours"><span class="chk">✓</span> Auto-ingested, always current</div></div>
-        <div class="comp-row"><div class="comp-cell">Audit carrier invoices line-by-line</div><div class="comp-cell"><span class="crs">✗</span> Manual reconciliation</div><div class="comp-cell ours"><span class="chk">✓</span> Automated, every invoice</div></div>
-        <div class="comp-row"><div class="comp-cell">Draft customer email replies</div><div class="comp-cell"><span class="crs">✗</span> Not in scope</div><div class="comp-cell ours"><span class="chk">✓</span> AI drafts, human approves</div></div>
-        <div class="comp-row"><div class="comp-cell">Cross-check documents for discrepancies</div><div class="comp-cell"><span class="crs">✗</span> Manual process</div><div class="comp-cell ours"><span class="chk">✓</span> Automated cross-validation</div></div>
-        <div class="comp-row"><div class="comp-cell">Deploy without replacing current systems</div><div class="comp-cell"><span class="crs">✗</span> 12–18 month migration</div><div class="comp-cell ours"><span class="chk">✓</span> Overlay — no migration</div></div>
-        <div class="comp-row"><div class="comp-cell">Query operational data in plain language</div><div class="comp-cell"><span class="crs">✗</span> Fixed report templates</div><div class="comp-cell ours"><span class="chk">✓</span> Natural language queries</div></div>
+        <div class="comp-head"><div class="comp-hcell">Capability</div><div class="comp-hcell ours">Seekwise</div><div class="comp-hcell">TMS (CargoWise, Magaya)</div></div>
+        <div class="comp-row"><div class="comp-cell">Read emails and extract RFQ fields</div><div class="comp-cell ours"><span class="chk">✓</span> Automatic extraction</div><div class="comp-cell"><span class="crs">✗</span> Manual entry required</div></div>
+        <div class="comp-row"><div class="comp-cell">Quote from a live carrier rate database</div><div class="comp-cell ours"><span class="chk">✓</span> Auto-ingested, always current</div><div class="comp-cell"><span class="prt">~</span> Module exists, usually empty</div></div>
+        <div class="comp-row"><div class="comp-cell">Audit carrier invoices line-by-line</div><div class="comp-cell ours"><span class="chk">✓</span> Automated, every invoice</div><div class="comp-cell"><span class="crs">✗</span> Manual reconciliation</div></div>
+        <div class="comp-row"><div class="comp-cell">Draft customer email replies</div><div class="comp-cell ours"><span class="chk">✓</span> AI drafts, human approves</div><div class="comp-cell"><span class="crs">✗</span> Not in scope</div></div>
+        <div class="comp-row"><div class="comp-cell">Cross-check documents for discrepancies</div><div class="comp-cell ours"><span class="chk">✓</span> Automated cross-validation</div><div class="comp-cell"><span class="crs">✗</span> Manual process</div></div>
+        <div class="comp-row"><div class="comp-cell">Deploy without replacing current systems</div><div class="comp-cell ours"><span class="chk">✓</span> Overlay — no migration</div><div class="comp-cell"><span class="crs">✗</span> 12–18 month migration</div></div>
+        <div class="comp-row"><div class="comp-cell">Query operational data in plain language</div><div class="comp-cell ours"><span class="chk">✓</span> Natural language queries</div><div class="comp-cell"><span class="crs">✗</span> Fixed report templates</div></div>
       </div>
       </div>
     </div>
@@ -1173,7 +1304,18 @@
         <p>Works alongside your existing TMS. No migration, no IT project, no disruption to your team.</p>
       </div>
       <div class="cta-right">
-        <a href="#" class="btn-cta">Request a demo →</a>
+        <form class="cta-form" action="https://formspree.io/f/mgoppwko" method="POST">
+          <input type="hidden" name="_subject" value="Seekwise — demo request" />
+          <div>
+            <label class="cta-label" for="cta-email">Email</label>
+            <input id="cta-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com" />
+          </div>
+          <div>
+            <label class="cta-label" for="cta-message">Message <span class="cta-opt">(optional)</span></label>
+            <textarea id="cta-message" name="message" rows="3" placeholder="How can we help you?"></textarea>
+          </div>
+          <button type="submit" class="btn-cta">Submit →</button>
+        </form>
         <span class="cta-note">No commitment required</span>
       </div>
     </div>
@@ -1196,20 +1338,55 @@
   </footer>
 
   <script>
+    /* Smooth in-page anchors (nav, hero CTAs); html stays scroll-behavior:auto for wheel/trackpad */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var href = a.getAttribute('href');
+      if (!href || href === '#' || href.length < 2) return;
+      var id = href.slice(1);
+      if (/[^a-zA-Z0-9_-]/.test(id)) return;
+      var el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
     /* ── Parallax video ──────────────────────────────────── */
     var heroVideo = document.getElementById('heroVideo');
     var heroEl = document.getElementById('hero');
+    var hiwSection = document.getElementById('how-it-works');
+    var heroHCache = 0;
+    var hiwSectionTopCache = 0;
+    var hiwSectionHCache = 0;
+    var lastParallaxTransform = null;
+
+    function refreshScrollLayoutMetrics() {
+      if (heroEl) heroHCache = heroEl.offsetHeight;
+      if (hiwSection) {
+        hiwSectionHCache = hiwSection.offsetHeight;
+        hiwSectionTopCache = hiwSection.getBoundingClientRect().top + window.scrollY;
+      }
+    }
 
     function updateParallax() {
+      if (!heroVideo || !heroEl) return;
       var scrollY = window.scrollY;
-      var heroH = heroEl.offsetHeight;
-      if (scrollY <= heroH + 200) {
-        var move = scrollY * 0.42;
-        var scale = 1 + Math.min(scrollY / heroH * 0.08, 0.08);
-        heroVideo.style.transform = 'translateY(' + move + 'px) scale(' + scale + ')';
-      } else {
-        heroVideo.style.transform = '';
+      var heroH = heroHCache || heroEl.offsetHeight;
+      if (scrollY > heroH + 200) {
+        if (lastParallaxTransform !== '') {
+          heroVideo.style.transform = '';
+          lastParallaxTransform = '';
+        }
+        return;
       }
+      var move = scrollY * 0.42;
+      var hh = heroH || 1;
+      var scale = 1 + Math.min(scrollY / hh * 0.08, 0.08);
+      var t = 'translateY(' + move + 'px) scale(' + scale + ')';
+      if (t === lastParallaxTransform) return;
+      lastParallaxTransform = t;
+      heroVideo.style.transform = t;
     }
 
     /* ── Scroll-driven HIW ──────────────────────────────── */
@@ -1218,60 +1395,99 @@
     var pips    = Array.from(document.querySelectorAll('.hiw-pip'));
     var fills   = Array.from(document.querySelectorAll('.hiw-pip-fill'));
     var current = 0;
-    var hiwSection = document.getElementById('how-it-works');
+    var lastHiwFillSig = '';
 
     function goTo(n) {
       if (n === current) return;
+      lastHiwFillSig = '';
       steps[current].classList.remove('active');
       panels[current].classList.remove('active');
-      fills[current].style.width = '0%';
       current = n;
       steps[current].classList.add('active');
       panels[current].classList.add('active');
     }
 
+    function scrollToHiwStepStart(stepIndex) {
+      refreshScrollLayoutMetrics();
+      if (!hiwSection) return;
+      var sectionH = hiwSectionHCache || hiwSection.offsetHeight;
+      var vh = window.innerHeight;
+      var scrollable = sectionH - vh;
+      if (scrollable <= 0) return;
+      var top = hiwSectionTopCache;
+      var progress = stepIndex / 5;
+      window.scrollTo({ top: top + progress * scrollable, behavior: 'smooth' });
+    }
+
     function updateHIW() {
       if (!hiwSection) return;
-      var rect     = hiwSection.getBoundingClientRect();
-      var sectionH = hiwSection.offsetHeight;
-      var vh       = window.innerHeight;
-      var scrolled = -rect.top;                       // px scrolled into section
-      var scrollable = sectionH - vh;                 // total scrollable distance
+      var scrollY = window.scrollY;
+      var vh = window.innerHeight;
+      var sectionH = hiwSectionHCache || hiwSection.offsetHeight;
+      var top = hiwSectionTopCache;
+      var scrollable = sectionH - vh;
+      if (scrollable <= 0) return;
 
-      if (scrolled < 0 || scrollable <= 0) return;
+      var scrolled = scrollY - top;
+      if (scrolled < 0) return;
       if (scrolled > scrollable) scrolled = scrollable;
 
-      var progress  = scrolled / scrollable;          // 0 → 1
+      var progress  = scrolled / scrollable;
       var rawStep   = progress * 5;
       var stepIndex = Math.min(4, Math.floor(rawStep));
-      var stepPct   = (rawStep - stepIndex) * 100;    // 0–100 within current step
+      var stepPct   = (rawStep - stepIndex) * 100;
 
       if (stepIndex !== current) goTo(stepIndex);
 
-      // Animate pip fill for the active step
+      var sig = current + ':' + Math.round(stepPct * 2);
+      if (sig === lastHiwFillSig) return;
+      lastHiwFillSig = sig;
+
       fills[current].style.width = stepPct + '%';
-      // Fill completed steps fully
       for (var i = 0; i < 5; i++) {
         if (i < current) fills[i].style.width = '100%';
         else if (i > current) fills[i].style.width = '0%';
       }
     }
 
-    // Manual step clicking
     steps.forEach(function(step, i) {
-      step.addEventListener('click', function() { goTo(i); });
+      step.addEventListener('click', function() { scrollToHiwStepStart(i); });
     });
     pips.forEach(function(pip, i) {
-      pip.addEventListener('click', function() { goTo(i); });
+      pip.addEventListener('click', function() { scrollToHiwStepStart(i); });
     });
 
-    /* ── Combined scroll handler ─────────────────────────── */
+    /* ── Combined scroll: one rAF per frame ───────────────── */
+    var scrollRafQueued = false;
+    function runScrollUpdates() {
+      scrollRafQueued = false;
+      updateParallax();
+      updateHIW();
+    }
     window.addEventListener('scroll', function() {
+      if (scrollRafQueued) return;
+      scrollRafQueued = true;
+      requestAnimationFrame(runScrollUpdates);
+    }, { passive: true });
+
+    window.addEventListener('resize', function() {
+      refreshScrollLayoutMetrics();
+      lastHiwFillSig = '';
+      lastParallaxTransform = null;
       updateParallax();
       updateHIW();
     }, { passive: true });
 
+    if (window.matchMedia) {
+      window.matchMedia('(max-width: 1024px)').addEventListener('change', function() {
+        refreshScrollLayoutMetrics();
+        lastHiwFillSig = '';
+        updateHIW();
+      });
+    }
+
     // Init
+    refreshScrollLayoutMetrics();
     updateParallax();
     updateHIW();
 
