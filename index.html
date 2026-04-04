@@ -1,25 +1,1296 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seekwise - 10x productivity with AI</title>
-  <meta name="description" content="" />
-  <meta name="author" content="Rezaul Karim Arif" />
-  <meta property="og:image" content="/og-image-update.png" />
+  <title>Seekwise — AI-Native Freight Operations</title>
+  <meta name="description" content="Seekwise — quote faster, audit smarter, win more. The AI platform built for freight forwarders." />
+  <link rel="icon" href="images/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/svg+xml" href="images/favicon_light.svg" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="manifest" href="images/site.webmanifest" />
+  <meta name="theme-color" content="#0a1628" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
+    :root {
+      --bg:       #ffffff;
+      --surface:  #f8fafc;
+      --navy:     #0a1628;
+      --navy-2:   #1a2e4a;
+      --cyan:     #06b6d4;
+      --cyan-2:   #0891b2;
+      --cyan-3:   #cffafe;
+      --text:     #0a1628;
+      --mid:      #334155;
+      --muted:    #64748b;
+      --sub:      #94a3b8;
+      --border:   #e8ecf0;
+      --green:    #16a34a;
+      --red:      #dc2626;
+      --shadow:   0 2px 12px rgba(10,22,40,0.06), 0 1px 3px rgba(10,22,40,0.04);
+      --shadow-lg:0 20px 60px rgba(10,22,40,0.10), 0 4px 16px rgba(10,22,40,0.06);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    /* ─── Nav ──────────────────────────────────────────────── */
+    .nav-wrap { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 200; width: calc(100% - 56px); max-width: 1080px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 22px; border-radius: 14px;
+      background: rgba(10,22,40,0.90);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.09);
+      box-shadow: 0 8px 40px rgba(10,22,40,0.28);
+    }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .brand-logo { display: block; height: 28px; width: auto; max-width: 160px; object-fit: contain; object-position: left center; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.72); font-size: 13px; font-weight: 500; text-decoration: none; transition: color 0.18s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.18s; }
+    .btn-ghost { color: rgba(255,255,255,0.75); background: transparent; }
+    .btn-ghost:hover { color: #fff; }
+    .btn-cyan { background: var(--cyan); color: #fff; box-shadow: 0 2px 10px rgba(6,182,212,0.38); }
+    .btn-cyan:hover { background: var(--cyan-2); transform: translateY(-1px); }
+
+    /* ─── Hero — video + parallax ──────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 780px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 48px 48px;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1280px; margin: 0 auto; width: 100%;
+    }
+    /* Dashboard card inside the stats section */
+    .hero-dashboard {
+      width: 100%;
+      margin-bottom: 48px;
+    }
+    .hero-dashboard .dashboard-card-wrap {
+      padding-bottom: 40px;
+    }
+    .hero-video-wrap {
+      position: absolute; inset: 0; z-index: 0; overflow: hidden;
+    }
+    .hero-video {
+      position: absolute;
+      top: -15%; left: 0;
+      width: 100%; height: 130%;
+      object-fit: cover;
+      will-change: transform;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(4,8,16,0.85) 0%,
+        rgba(4,8,16,0.65) 40%,
+        rgba(4,8,16,0.45) 100%
+      );
+    }
+    .hero-content {
+      text-align: left;
+      max-width: 800px;
+    }
+    .hero-eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(60px, 8vw, 100px);
+      font-weight: 900; letter-spacing: -4px; line-height: 0.97;
+      color: #fff; margin-bottom: 22px;
+    }
+    h1 .grad {
+      background: linear-gradient(100deg, #67e8f9 0%, #a5f3fc 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub {
+      font-size: 17px; color: #ffffff;
+      line-height: 1.7; max-width: 460px; margin-bottom: 36px;
+    }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-hero-p {
+      background: var(--cyan); color: #fff; padding: 14px 30px; font-size: 15px; font-weight: 700;
+      border-radius: 10px; text-decoration: none; box-shadow: 0 4px 24px rgba(6,182,212,0.4); transition: all 0.2s;
+    }
+    .btn-hero-p:hover { background: var(--cyan-2); transform: translateY(-2px); }
+    .btn-hero-g {
+      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.75);
+      padding: 14px 30px; font-size: 15px; font-weight: 600; border-radius: 10px; text-decoration: none; transition: all 0.2s;
+    }
+    .btn-hero-g:hover { background: rgba(255,255,255,0.14); color: #fff; }
+
+    /* ─── Dashboard ───────────────────────────────────────── */
+    .dashboard-section {
+      position: relative;
+      background: var(--navy);
+      padding: 80px 48px 100px;
+      display: flex; justify-content: center;
+      overflow: hidden;
+    }
+    /* Subtle centred ambient glow */
+    .ds-dots { display: none; }
+    .dashboard-outer {
+      position: relative; z-index: 1;
+      max-width: 1100px; width: 100%;
+      display: flex; flex-direction: column;
+    }
+    .dashboard-card-wrap {
+      position: relative;
+      padding-bottom: 80px;
+    }
+    .dashboard-glow {
+      position: absolute;
+      bottom: 0; left: 4%; right: 4%;
+      height: 220px;
+      background: radial-gradient(ellipse at center, rgba(6,182,212,0.90) 0%, rgba(6,182,212,0.45) 40%, transparent 68%);
+      filter: blur(56px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .dashboard-glow-2 {
+      position: absolute;
+      bottom: 20px; left: 18%; right: 18%;
+      height: 110px;
+      background: radial-gradient(ellipse at center, rgba(6,182,212,0.60) 0%, transparent 65%);
+      filter: blur(36px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .dashboard-card {
+      position: relative; z-index: 1;
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(6,182,212,0.22);
+      box-shadow:
+        0 0 0 1px rgba(6,182,212,0.08),
+        0 0 100px rgba(6,182,212,0.30),
+        0 0 200px rgba(6,182,212,0.12),
+        0 4px 24px rgba(6,182,212,0.14),
+        0 40px 100px rgba(4,8,20,0.70);
+    }
+    .dashboard-chrome {
+      background: #1e293b;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 13px 18px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .dc-dots { display: flex; gap: 7px; }
+    .dc-dots span { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .dc-address {
+      flex: 1;
+      background: rgba(0,0,0,0.25); border-radius: 7px;
+      padding: 5px 14px; font-size: 12px; color: rgba(255,255,255,0.28);
+      text-align: center; max-width: 260px; margin: 0 auto;
+    }
+    .dashboard-card img { display: block; width: 100%; height: auto; }
+
+    /* ─── Email Agent Mockup ──────────────────────────────────── */
+    .agent-body {
+      display: flex; background: #f8fafc; height: 480px; overflow: hidden;
+    }
+    .agent-nav-count {
+      display: inline-block; background: var(--cyan); color: #fff;
+      font-size: 10px; font-weight: 700; border-radius: 10px; padding: 1px 5px; line-height: 1.4;
+    }
+    .agent-thread {
+      flex: 1; padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 16px; overflow: hidden;
+    }
+    .agent-thread-hdr {
+      font-size: 12.5px; font-weight: 700; color: #0f172a;
+      padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; flex-shrink: 0;
+    }
+    .agent-thread-hdr small {
+      display: block; font-size: 10.5px; color: #94a3b8;
+      font-weight: 400; margin-top: 3px;
+    }
+    .amsg { display: flex; gap: 10px; align-items: flex-start; }
+    .amsg-ava {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9.5px; font-weight: 800; color: #fff;
+    }
+    .ava-sc { background: linear-gradient(135deg,#7c3aed,#a78bfa); }
+    .ava-ai { background: linear-gradient(135deg,#0e7490,#06b6d4); font-size: 9px; letter-spacing:.3px; }
+    .amsg-bubble {
+      flex: 1; border-radius: 4px 12px 12px 12px;
+      padding: 10px 14px;
+      background: #fff; border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .ai-bubble {
+      background: #f0fdff; border-color: #a5f3fc;
+      border-radius: 12px 4px 12px 12px;
+    }
+    .amsg-from { font-size: 10.5px; font-weight: 600; color: #64748b; margin-bottom: 5px; }
+    .amsg-from.ai-from { color: #0891b2; }
+    .amsg-text { font-size: 12px; color: #475569; line-height: 1.65; }
+    .ai-badge-sm {
+      display: inline-block; background: var(--cyan); color: #fff;
+      font-size: 8px; font-weight: 800; letter-spacing: .5px;
+      padding: 1px 4px; border-radius: 3px; vertical-align: middle; margin-right: 4px;
+    }
+    /* Processing indicator */
+    .agent-proc {
+      display: flex; align-items: center; gap: 10px; align-self: flex-start;
+      padding: 8px 16px;
+      background: #f0fdff; border: 1px solid #a5f3fc;
+      border-radius: 20px;
+    }
+    .proc-dots { display: flex; gap: 4px; align-items: center; }
+    .proc-dot {
+      width: 5px; height: 5px; border-radius: 50%; background: var(--cyan);
+      animation: proc-dot 1.3s ease-in-out infinite;
+    }
+    .proc-dot:nth-child(2) { animation-delay: .22s; }
+    .proc-dot:nth-child(3) { animation-delay: .44s; }
+    .proc-label { font-size: 11px; color: #0891b2; }
+    @keyframes proc-dot {
+      0%,80%,100% { transform:scale(.65); opacity:.35; }
+      40% { transform:scale(1); opacity:1; }
+    }
+    /* Reply content */
+    .reply-intro { font-size: 12px; color: #334155; margin-bottom: 10px; line-height: 1.6; }
+    .reply-table { display: flex; flex-direction: column; gap: 1px; }
+    .reply-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 12px;
+    }
+    .reply-row:last-child { border-bottom: none; }
+    .rr-label { color: #64748b; }
+    .rr-val { color: #0f172a; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .rr-val.cyan { color: #0891b2; }
+    .reply-cursor-el {
+      display: inline-block; width: 1.5px; height: 13px;
+      background: var(--cyan); vertical-align: text-bottom; margin-left: 2px;
+      animation: cursor-blink .8s step-end infinite;
+    }
+    @keyframes cursor-blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .agent-action-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 12px;
+    }
+    .agent-btn {
+      display: flex; align-items: center; gap: 5px;
+      padding: 6px 14px; border-radius: 7px;
+      font-size: 11.5px; font-weight: 600; cursor: default;
+      border: none;
+    }
+    .agent-btn svg { width: 12px; height: 12px; }
+    .agent-btn-approve {
+      background: #06b6d4; color: #fff;
+      box-shadow: 0 2px 8px rgba(6,182,212,0.30);
+    }
+    .agent-btn-edit {
+      background: #fff; color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+    .agent-live-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #22c55e; display: inline-block;
+    }
+    /* ─── Loop animations — 10s cycle ──────────────────── */
+    .anim-inbound  { animation: ani-inbound  10s infinite; }
+    .anim-proc     { animation: ani-proc     10s infinite; }
+    .anim-reply    { animation: ani-reply    10s infinite; }
+    .anim-rl-intro { animation: ani-rl0      10s infinite; }
+    .anim-rl-1     { animation: ani-rl1      10s infinite; }
+    .anim-rl-2     { animation: ani-rl2      10s infinite; }
+    .anim-rl-3     { animation: ani-rl3      10s infinite; }
+    .anim-cursor   { animation: ani-cursor   10s infinite; }
+    .anim-sent     { animation: ani-sent     10s infinite; }
+    @keyframes ani-inbound {
+      0%  { opacity:0; transform:translateY(8px) }
+      5%  { opacity:1; transform:translateY(0)   }
+      92% { opacity:1; transform:translateY(0)   }
+      97% { opacity:0 } 100% { opacity:0 }
+    }
+    @keyframes ani-proc {
+      0%,18% { opacity:0; transform:translateY(4px) }
+      23%    { opacity:1; transform:translateY(0)   }
+      37%    { opacity:1; transform:translateY(0)   }
+      42%    { opacity:0 } 100% { opacity:0 }
+    }
+    @keyframes ani-reply {
+      0%,38% { opacity:0; transform:translateY(6px) }
+      44%    { opacity:1; transform:translateY(0)   }
+      92%    { opacity:1; transform:translateY(0)   }
+      97%    { opacity:0 } 100% { opacity:0 }
+    }
+    @keyframes ani-rl0 {
+      0%,42% { opacity:0 }
+      47%    { opacity:1 }
+      92%    { opacity:1 }
+      97%    { opacity:0 } 100% { opacity:0 }
+    }
+    @keyframes ani-rl1 {
+      0%,48% { opacity:0; transform:translateY(4px) }
+      53%    { opacity:1; transform:translateY(0)   }
+      92%    { opacity:1 }
+      97%    { opacity:0 } 100% { opacity:0 }
+    }
+    @keyframes ani-rl2 {
+      0%,54% { opacity:0; transform:translateY(4px) }
+      59%    { opacity:1; transform:translateY(0)   }
+      92%    { opacity:1 }
+      97%    { opacity:0 } 100% { opacity:0 }
+    }
+    @keyframes ani-rl3 {
+      0%,60% { opacity:0; transform:translateY(4px) }
+      65%    { opacity:1; transform:translateY(0)   }
+      92%    { opacity:1 }
+      97%    { opacity:0 } 100% { opacity:0 }
+    }
+    @keyframes ani-cursor {
+      0%,38% { opacity:0 }
+      44%,66%{ opacity:1 }
+      70%    { opacity:0 } 100% { opacity:0 }
+    }
+    @keyframes ani-sent {
+      0%,68% { opacity:0; transform:translateY(4px) }
+      73%    { opacity:1; transform:translateY(0)   }
+      92%    { opacity:1 }
+      97%    { opacity:0 } 100% { opacity:0 }
+    }
+
+    /* Stats row — 3 cards across */
+    .dash-stats-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .dash-stat {
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 28px 28px 26px;
+      box-shadow: 0 8px 40px rgba(4,8,20,0.55);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .dash-stat.ds-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .dash-stat:nth-child(1) { transition-delay: 0.05s; }
+    .dash-stat:nth-child(2) { transition-delay: 0.22s; }
+    .dash-stat:nth-child(3) { transition-delay: 0.39s; }
+    .dash-stat-icon-bg {
+      position: absolute;
+      bottom: -18px; right: -18px;
+      width: 130px; height: 130px;
+      color: rgba(255,255,255,0.09);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .dash-stat-num {
+      position: relative; z-index: 1;
+      font-size: 64px; font-weight: 900; letter-spacing: -3px;
+      color: #fff; line-height: 1; margin-bottom: 14px;
+    }
+    .dash-stat-label {
+      position: relative; z-index: 1;
+      font-size: 17px; color: rgba(255,255,255,0.75);
+      line-height: 1.55;
+    }
+    .dash-stat-label .hl {
+      color: #fff; font-weight: 600;
+      background: var(--cyan);
+      border-radius: 4px;
+      padding: 1px 6px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+
+    /* ─── Sections ─────────────────────────────────────────── */
+    section { padding: 120px 32px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan-2); display: block; margin-bottom: 20px; }
+    h2 { font-size: clamp(34px, 4vw, 52px); font-weight: 900; letter-spacing: -2px; line-height: 1.08; color: var(--navy); margin-bottom: 20px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 480px; line-height: 1.75; }
+
+    /* ─── Problem ──────────────────────────────────────────── */
+    .problem { background: var(--navy); }
+    .problem .eyebrow { color: #67e8f9; }
+    .problem h2 { color: #fff; }
+    .problem .lead { color: rgba(255,255,255,0.42); max-width: 560px; }
+    .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 72px; background: rgba(255,255,255,0.06); border-radius: 16px; overflow: hidden; }
+    .prob-card { padding: 52px 44px; background: var(--navy); transition: background 0.2s; }
+    .prob-card:hover { background: #0e1e3d; }
+    .prob-num { font-size: 64px; font-weight: 900; letter-spacing: -3px; line-height: 1; margin-bottom: 20px; background: linear-gradient(120deg, #67e8f9, #a5f3fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .prob-card h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+    .prob-card p { font-size: 14px; color: rgba(255,255,255,0.38); line-height: 1.7; }
+
+    /* ─── HIW — scroll-driven ──────────────────────────────── */
+    .hiw { padding: 0; height: 500vh; position: relative; background: var(--bg); scroll-margin-top: 80px; }
+    .hiw-sticky {
+      position: sticky; top: 0;
+      height: 100vh; overflow: hidden;
+      display: flex; align-items: center;
+      padding: 60px 48px 36px;
+    }
+    .hiw-inner { max-width: 1100px; margin: 0 auto; width: 100%; }
+    .hiw-header { margin-bottom: 20px; }
+    .hiw-layout { display: grid; grid-template-columns: 360px 1fr; gap: 48px; align-items: start; }
+    .hiw-steps { display: flex; flex-direction: column; }
+    .hiw-step { padding: 10px 16px; border-radius: 12px; cursor: pointer; display: flex; gap: 16px; transition: background 0.25s; }
+    .hiw-step:hover { background: var(--surface); }
+    .hiw-step.active { background: var(--surface); }
+    .step-n {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      background: var(--border); color: var(--sub); transition: all 0.25s;
+    }
+    .hiw-step.active .step-n { background: var(--cyan); color: #fff; }
+    .step-text h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .step-text p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+    .step-div { height: 10px; width: 1px; background: var(--border); margin-left: 30px; }
+
+    .hiw-pips { display: flex; gap: 6px; margin-top: 24px; }
+    .hiw-pip { flex: 1; height: 3px; border-radius: 3px; background: var(--border); overflow: hidden; cursor: pointer; }
+    .hiw-pip-fill { height: 100%; width: 0%; background: var(--cyan); border-radius: 3px; transition: width 0.05s linear; }
+
+    .hiw-visual { position: relative; }
+    .hiw-panel { opacity: 0; visibility: hidden; position: absolute; top: 0; left: 0; right: 0; transition: opacity 0.4s ease, visibility 0.4s ease; pointer-events: none; }
+    .hiw-panel.active { opacity: 1; visibility: visible; position: relative; pointer-events: auto; }
+    .vis-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; }
+    .vis-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+    .vis-title { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .vis-badge { font-size: 11px; font-weight: 600; padding: 4px 11px; border-radius: 100px; background: #e0f7fa; color: var(--cyan-2); border: 1px solid var(--cyan-3); }
+    .vis-body { padding: 16px 20px; }
+    .v-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 8px; margin-bottom: 6px; }
+    .v-row.hl { background: #f0fdff; }
+    .v-label { font-size: 13px; color: var(--muted); } .v-val { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .v-val.g { color: var(--green); } .v-val.r { color: var(--red); }
+    .v-divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+    .v-total { background: var(--navy); border-radius: 10px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .v-total-label { font-size: 13px; color: rgba(255,255,255,0.45); }
+    .v-total-val { font-size: 24px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+    .v-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .v-btn { flex: 1; padding: 12px; border: none; border-radius: 9px; font-size: 13px; font-weight: 600; text-align: center; cursor: pointer; }
+    .v-btn-p { background: var(--cyan); color: #fff; } .v-btn-g { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+    .v-inbox-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; margin-bottom: 8px; }
+    .v-inbox-row.active { background: #f0fdff; border: 1px solid var(--cyan-3); }
+    .v-av { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .v-from { font-size: 13px; font-weight: 600; color: var(--navy); } .v-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .v-tag { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 100px; flex-shrink: 0; }
+    .t-rfq { background: #e0f7fa; color: #0e7490; } .t-rate { background: #d1fae5; color: #065f46; } .t-inv { background: #fef3c7; color: #92400e; }
+    .audit-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 8px; align-items: center; }
+    .audit-head { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--sub); padding: 6px 12px; }
+    .audit-row-w { background: var(--surface); border-radius: 8px; padding: 10px 12px; margin-bottom: 6px; }
+    .audit-row-w.over { background: #fef2f2; } .audit-row-w.ok { background: #f0fdf4; }
+    .a-carrier { font-size: 13px; font-weight: 600; color: var(--navy); } .a-amt { font-size: 13px; color: var(--muted); }
+    .a-diff { font-size: 13px; font-weight: 700; } .a-diff.over { color: var(--red); }
+    .a-flag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 100px; }
+    .f-over { background: #fee2e2; color: var(--red); } .f-ok { background: #d1fae5; color: var(--green); }
+    .doc-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 10px; background: var(--surface); margin-bottom: 8px; }
+    .doc-name { font-size: 13px; font-weight: 600; color: var(--navy); flex: 1; }
+    .doc-stat { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px; }
+    .ds-done { background: #d1fae5; color: #065f46; } .ds-pend { background: #e0f7fa; color: var(--cyan-2); }
+    .doc-icon { width: 22px; height: 22px; flex-shrink: 0; color: #06b6d4; }
+    .doc-icon-pending { color: #94a3b8; }
+
+    /* ─── Capabilities ─────────────────────────────────────── */
+    .capabilities { background: var(--surface); }
+    .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 72px; }
+    .cap-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); transition: box-shadow 0.2s, transform 0.2s; }
+    .cap-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .cap-top { height: 220px; padding: 20px; overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: flex-start; }
+    .cap-body { padding: 24px 26px 28px; }
+    .cap-body h3 { font-size: 15.5px; font-weight: 700; color: var(--navy); line-height: 1.35; margin-bottom: 9px; }
+    .cap-body p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    /* Capability card mockups (m-*) */
+    .m-row { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 7px; margin-bottom: 5px; }
+    .m-row.hl { background: rgba(6,182,212,0.12); }
+    .m-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .m-lines { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .m-line { height: 6px; border-radius: 3px; background: rgba(0,0,0,0.12); }
+    .m-line.long { width: 70%; } .m-line.med { width: 50%; } .m-line.short { width: 35%; }
+    .m-badge { font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 100px; flex-shrink: 0; white-space: nowrap; }
+    .mb-cyan { background: rgba(6,182,212,0.18); color: #0891b2; }
+    .mb-green { background: rgba(22,163,74,0.15); color: #16a34a; }
+    .mb-red { background: rgba(220,38,38,0.12); color: #dc2626; }
+    .mb-white { background: rgba(0,0,0,0.07); color: rgba(0,0,0,0.55); }
+    .m-divider { border: none; border-top: 1px solid rgba(0,0,0,0.08); margin: 10px 0; }
+    .m-chat { display: flex; flex-direction: column; gap: 7px; }
+    .m-msg { padding: 8px 12px; border-radius: 10px; font-size: 9.5px; line-height: 1.45; max-width: 90%; }
+    .m-msg.user { background: var(--cyan); color: #fff; align-self: flex-end; }
+    .m-msg.ai { background: rgba(0,0,0,0.05); color: rgba(0,0,0,0.70); border: 1px solid rgba(0,0,0,0.08); align-self: flex-start; }
+    .m-doc-card { background: rgba(255,255,255,0.75); border: 1px solid rgba(0,0,0,0.08); border-radius: 10px; padding: 12px; }
+    .m-doc-title { font-size: 9px; font-weight: 700; color: rgba(0,0,0,0.35); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .m-field { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+    .m-field-label { font-size: 9px; color: rgba(0,0,0,0.40); width: 60px; flex-shrink: 0; }
+    .m-field-val { height: 13px; border-radius: 3px; flex: 1; background: rgba(6,182,212,0.20); border: 1px solid rgba(6,182,212,0.35); }
+    .m-approval-card { background: rgba(255,255,255,0.75); border: 1px solid rgba(0,0,0,0.08); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
+    .m-ap-row { display: flex; justify-content: space-between; font-size: 9.5px; padding: 4px 0; border-bottom: 1px solid rgba(0,0,0,0.06); color: rgba(0,0,0,0.45); }
+    .m-ap-row:last-child { border-bottom: none; }
+    .m-ap-row span:last-child { color: #0f172a; font-weight: 600; }
+    .m-ap-total { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #0f172a; margin-top: 8px; }
+    .m-ap-btns { display: flex; gap: 6px; margin-top: 8px; }
+    .m-ap-btn { flex: 1; padding: 4px 7px; border-radius: 6px; font-size: 9.5px; font-weight: 700; text-align: center; }
+    .m-ap-btn.p { background: var(--cyan); color: #fff; }
+    .m-ap-btn.g { background: rgba(0,0,0,0.07); color: rgba(0,0,0,0.45); }
+    .m-tbl-head { display: grid; gap: 4px; padding: 5px 8px; font-size: 8.5px; font-weight: 700; color: rgba(0,0,0,0.35); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .m-tbl-row { display: grid; gap: 4px; padding: 7px 8px; border-radius: 6px; background: rgba(255,255,255,0.65); margin-bottom: 4px; align-items: center; }
+    .m-cell { font-size: 9.5px; color: rgba(0,0,0,0.55); font-weight: 500; }
+    .m-cell.v { color: #0f172a; font-weight: 700; } .m-cell.g { color: #16a34a; font-weight: 700; } .m-cell.a { color: #d97706; font-weight: 700; }
+    .m-ai-bar { margin-top: 8px; background: rgba(6,182,212,0.10); border: 1px solid rgba(6,182,212,0.22); border-radius: 8px; padding: 10px 12px; }
+    .m-ai-bar-label { font-size: 9px; color: rgba(0,0,0,0.38); margin-bottom: 4px; }
+    .m-ai-bar-text { font-size: 10px; color: #0f172a; font-weight: 600; line-height: 1.4; }
+
+    /* ─── Modules carousel ───────────────────────────────── */
+    .modules-section { margin-top: 80px; padding-top: 64px; border-top: 1px solid var(--border); }
+    .modules-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan-2); margin-bottom: 32px; display: block; }
+    .modules-carousel-wrap { overflow: hidden; margin: 0 -10vw; position: relative; -webkit-mask-image: linear-gradient(to right, transparent 0, black 120px, black calc(100% - 120px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, black 120px, black calc(100% - 120px), transparent 100%); mask-size: 100% 100%; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; }
+    .modules-carousel-track { display: flex; flex-wrap: nowrap; gap: 0; animation: modules-carousel-scroll 50s linear infinite; width: max-content; }
+    .modules-carousel-track:hover { animation-play-state: paused; }
+    .carousel-set { display: flex; flex-shrink: 0; gap: 28px; padding-left: 10vw; padding-right: 10vw; }
+    .carousel-set:first-of-type { padding-right: 14px; } .carousel-set:last-of-type { padding-left: 14px; }
+    @keyframes modules-carousel-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .mod-card { flex-shrink: 0; width: 380px; min-width: 380px; border-radius: 16px; padding: 24px 22px; border: 1px solid var(--border); background: #fff; transition: all 0.2s; position: relative; overflow: hidden; }
+    .mod-card:hover { border-color: rgba(6,182,212,0.4); box-shadow: 0 8px 32px rgba(6,182,212,0.10); transform: translateY(-3px); }
+    .mod-card-top { display: flex; align-items: flex-start; margin-bottom: 14px; }
+    .mod-icon-wrap { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .mod-icon-wrap svg { width: 20px; height: 20px; }
+    .mod-card h3 { font-size: 14.5px; font-weight: 800; color: var(--navy); margin-bottom: 7px; line-height: 1.3; }
+    .mod-card p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+    .mod-card::before { content: attr(data-n); position: absolute; right: 14px; bottom: 8px; font-size: 72px; font-weight: 900; color: rgba(6,182,212,0.06); line-height: 1; pointer-events: none; }
+
+    /* ─── Comparison ───────────────────────────────────────── */
+    .comparison { background: var(--bg); }
+    .comp-table { margin-top: 72px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .comp-head { display: grid; grid-template-columns: 2.2fr 1.3fr 1.3fr; background: #fff; border-bottom: 1px solid var(--border); }
+    .comp-hcell { padding: 18px 24px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--sub); border-right: 1px solid var(--border); }
+    .comp-hcell:last-child { border-right: none; }
+    .comp-hcell.ours { background: var(--cyan); color: #fff; letter-spacing: 1px; }
+    .comp-row { display: grid; grid-template-columns: 2.2fr 1.3fr 1.3fr; background: #fff; border-bottom: 1px solid var(--border); transition: background 0.14s; }
+    .comp-row:last-child { border-bottom: none; }
+    .comp-row:hover { background: var(--surface); }
+    .comp-cell { padding: 15px 24px; font-size: 13.5px; color: var(--muted); border-right: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+    .comp-cell:last-child { border-right: none; }
+    .comp-cell:first-child { font-weight: 500; color: var(--navy); }
+    .comp-cell.ours { background: rgba(6,182,212,0.05); color: var(--navy); font-weight: 500; }
+    .chk { color: #059669; font-weight: 700; font-size: 15px; } .crs { color: var(--red); } .prt { color: #d97706; }
+
+    /* ─── CTA ──────────────────────────────────────────────── */
+    .cta-wrap { padding: 80px 32px 100px; background: var(--surface); }
+    .cta-card { max-width: 1060px; margin: 0 auto; background: var(--navy); border-radius: 24px; padding: 88px 80px; display: grid; grid-template-columns: 1fr auto; gap: 72px; align-items: center; position: relative; overflow: hidden; box-shadow: 0 32px 80px rgba(10,22,40,0.18), 0 8px 24px rgba(10,22,40,0.10); }
+    .cta-card::before { content: ''; position: absolute; right: -60px; top: -80px; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 65%); pointer-events: none; }
+    .cta-card h2 { font-size: clamp(30px, 3.5vw, 46px); color: #fff; letter-spacing: -2px; line-height: 1.1; margin-bottom: 12px; }
+    .cta-card p { font-size: 16px; color: rgba(255,255,255,0.4); line-height: 1.65; }
+    .cta-right { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; flex-shrink: 0; }
+    .btn-cta { background: var(--cyan); color: #fff; padding: 15px 36px; font-size: 15px; font-weight: 700; border-radius: 10px; text-decoration: none; white-space: nowrap; box-shadow: 0 4px 20px rgba(6,182,212,0.38); transition: all 0.2s; }
+    .btn-cta:hover { background: var(--cyan-2); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(6,182,212,0.5); }
+    .cta-note { font-size: 12px; color: rgba(255,255,255,0.22); }
+
+    /* ─── Footer ───────────────────────────────────────────── */
+    footer { background: #060e1e; padding: 56px 32px; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { display: flex; align-items: center; text-decoration: none; }
+    footer .brand-logo { height: 26px; max-width: 150px; }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.18); margin-top: 6px; }
+    .footer-links { display: flex; gap: 28px; list-style: none; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.18s; }
+    .footer-links a:hover { color: rgba(255,255,255,0.65); }
+
+    /* ─── Responsive ───────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hiw { height: auto; scroll-margin-top: 80px; }
+      .hiw-sticky { position: static; height: auto !important; overflow: visible !important; padding: 100px 32px 100px; }
+      .hiw-layout { grid-template-columns: 1fr; gap: 48px; }
+      .hiw-panel { position: relative !important; }
+      .hiw-panel:not(.active) { display: none; opacity: 1; visibility: visible; }
+      .cap-grid { grid-template-columns: 1fr 1fr; }
+      .mod-card { width: 320px; min-width: 320px; }
+      .modules-carousel-wrap { margin: 0 -6vw; -webkit-mask-image: linear-gradient(to right, transparent 0, black 80px, black calc(100% - 80px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, black 80px, black calc(100% - 80px), transparent 100%); }
+      .carousel-set { padding-left: 6vw; padding-right: 6vw; gap: 24px; }
+      .problem-grid { grid-template-columns: 1fr; gap: 0; }
+      .cta-card { grid-template-columns: 1fr; gap: 36px; padding: 52px 40px; }
+      .cta-right { align-items: flex-start; }
+      .hero { height: auto; min-height: 100vh; padding: 80px 32px 80px; }
+      .dashboard-section { padding: 60px 24px 80px; }
+      .dash-stat-num { font-size: 48px; }
+      .dash-stat-label { font-size: 14px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      section { padding: 80px 20px; }
+      .hiw-sticky { padding: 90px 20px 90px; }
+      .comp-head, .comp-row { grid-template-columns: minmax(140px,1.8fr) minmax(130px,1fr) minmax(140px,1fr); min-width: 480px; }
+      .comp-cell, .comp-hcell { padding: 13px 14px; font-size: 12px; }
+      .cap-grid { grid-template-columns: 1fr; }
+      .mod-card { width: 280px; min-width: 280px; }
+      .cta-card { padding: 40px 28px; }
+      .dashboard-section { padding: 48px 20px 60px; }
+      .dash-stats-col { grid-template-columns: 1fr; }
+      .dash-stat-num { font-size: 52px; }
+    }
+
+  </style>
 </head>
-
 <body>
-  <div id="root"></div>
-  <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-  <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
 
+  <!-- ─── Nav ───────────────────────────────────────────── -->
+  <div class="nav-wrap">
+    <nav>
+      <a href="#" class="nav-logo"><img src="images/seekwise_logo_dark.png" alt="Seekwise" class="brand-logo" width="160" height="32" /></a>
+      <ul class="nav-links">
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#comparison">vs TMS</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="#" class="btn btn-ghost">Sign in</a>
+        <a href="#cta" class="btn btn-cyan">Request demo</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ─── Hero — video background, text left ────── -->
+  <section class="hero" id="hero">
+    <div class="hero-video-wrap">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline>
+        <source src="freighting.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-eyebrow">AI-native freight operations</span>
+        <h1>Quote faster.<br />Audit smarter.<br /><span class="grad">Win more.</span></h1>
+        <p class="hero-sub">The AI layer that sits between your inbox and your TMS — turning emails into quotes, audited invoices, and booking documents. Automatically.</p>
+        <div class="hero-ctas">
+          <a href="#cta" class="btn-hero-p">Request a demo</a>
+          <a href="#how-it-works" class="btn-hero-g">See how it works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Dashboard + stats section ───────────────────────────── -->
+  <div class="dashboard-section">
+
+    <!-- Animated dot grid background -->
+    <div class="ds-dots" aria-hidden="true"></div>
+
+    <div class="dashboard-outer">
+
+      <!-- Dashboard card -->
+      <div class="hero-dashboard">
+        <div class="dashboard-card-wrap">
+          <div class="dashboard-glow"></div>
+          <div class="dashboard-glow-2"></div>
+          <div class="dashboard-card">
+            <div class="dashboard-chrome">
+              <div class="dc-dots">
+                <span style="background:#ef4444"></span>
+                <span style="background:#f59e0b"></span>
+                <span style="background:#22c55e"></span>
+              </div>
+              <div class="dc-address">Seekwise · AI Native Freight Operations</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(6,182,212,0.65);flex-shrink:0">
+                <span class="agent-live-dot"></span>Live
+              </div>
+            </div>
+            <div class="agent-body">
+
+              <!-- Thread -->
+              <div class="agent-thread">
+                <div class="agent-thread-hdr">
+                  RFQ: SHA → RTM · 2×20ft FCL
+                  <small>Sarah Chen · Global Logistics Co · Today, 14:03</small>
+                </div>
+
+                <!-- Inbound email -->
+                <div class="amsg anim-inbound">
+                  <div class="amsg-ava ava-sc">SC</div>
+                  <div class="amsg-bubble">
+                    <div class="amsg-from">Sarah Chen</div>
+                    <div class="amsg-text">Hi, requesting a quote for 2×20ft FCL Shanghai to Rotterdam, departure week 22. Please include all-in pricing and transit time.</div>
+                  </div>
+                </div>
+
+                <!-- AI processing -->
+                <div class="agent-proc anim-proc">
+                  <div class="proc-dots">
+                    <div class="proc-dot"></div>
+                    <div class="proc-dot"></div>
+                    <div class="proc-dot"></div>
+                  </div>
+                  <div class="proc-label">AI Agent analyzing quote request…</div>
+                </div>
+
+                <!-- Agent reply -->
+                <div class="amsg anim-reply">
+                  <div class="amsg-ava ava-ai">AI</div>
+                  <div class="amsg-bubble ai-bubble">
+                    <div class="amsg-from ai-from"><span class="ai-badge-sm">AI</span>Seekwise Agent</div>
+                    <div class="reply-intro anim-rl-intro">
+                      Hi Sarah, here's your all-in quote for week 22:<span class="anim-cursor"><span class="reply-cursor-el"></span></span>
+                    </div>
+                    <div class="reply-table">
+                      <div class="reply-row anim-rl-1">
+                        <span class="rr-label">SHA → RTM · 2×20ft FCL</span>
+                        <span class="rr-val cyan">Week 22</span>
+                      </div>
+                      <div class="reply-row anim-rl-2">
+                        <span class="rr-label">Ocean freight</span>
+                        <span class="rr-val">$2,840</span>
+                      </div>
+                      <div class="reply-row anim-rl-3">
+                        <span class="rr-label">Est. transit time</span>
+                        <span class="rr-val">28 days</span>
+                      </div>
+                    </div>
+                    <div class="agent-action-row anim-sent">
+                      <button class="agent-btn agent-btn-approve">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Approve &amp; send
+                      </button>
+                      <button class="agent-btn agent-btn-edit">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        Edit
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-stats-col">
+
+        <!-- 12× quote speed -->
+        <div class="dash-stat">
+          <svg class="dash-stat-icon-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <div class="dash-stat-num">12×</div>
+          <div class="dash-stat-label"><span class="hl">Faster quote turnaround</span> from RFQ received to draft sent</div>
+        </div>
+
+        <!-- 95% audit coverage -->
+        <div class="dash-stat">
+          <svg class="dash-stat-icon-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <div class="dash-stat-num">95%</div>
+          <div class="dash-stat-label"><span class="hl">Invoice audit coverage</span> — every carrier invoice checked</div>
+        </div>
+
+        <!-- 40% manual email reduction -->
+        <div class="dash-stat">
+          <svg class="dash-stat-icon-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+          <div class="dash-stat-num">40%</div>
+          <div class="dash-stat-label">Reduction in inbound email requiring <span class="hl">manual handling</span></div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── Problem ────────────────────────────────────────── -->
+  <section class="problem">
+    <div class="container">
+      <span class="eyebrow">The problem</span>
+      <h2>You run a precision operation<br />on email and spreadsheets.</h2>
+      <p class="lead">Freight forwarding is fast and margin-thin. The tools haven't kept pace.</p>
+      <div class="problem-grid">
+        <div class="prob-card"><div class="prob-num">4h</div><h3>Average RFQ response time</h3><p>Manually cross-referencing rate sheets, typing a quote, formatting an email. By the time it's ready, your competitor has already responded. Speed wins deals.</p></div>
+        <div class="prob-card"><div class="prob-num">12×</div><h3>Same data re-entered per shipment</h3><p>Email → Excel → PDF → booking → TMS → customs. The same details retyped by skilled people who should be managing relationships, not copying and pasting.</p></div>
+        <div class="prob-card"><div class="prob-num">40%</div><h3>Of carrier invoices contain errors</h3><p>Overcharges, expired rates, duplicates. Most go undetected. Catching them manually is hours of work. The ones you miss are pure margin erosion.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── How it works — scroll-driven ──────────────────── -->
+  <section class="hiw" id="how-it-works">
+    <div class="hiw-sticky">
+      <div class="hiw-inner">
+        <div class="hiw-header">
+          <span class="eyebrow">How it works</span>
+          <h2 style="margin-bottom:0">Automations from RFQ to Revenue</h2>
+        </div>
+        <div class="hiw-layout">
+          <div>
+            <div class="hiw-steps">
+              <div class="hiw-step active" data-step="0"><div class="step-n">1</div><div class="step-text"><h3>Email arrives in your inbox</h3><p>RFQs, rate sheets, invoices, and status requests are automatically classified and routed. Nothing requires manual triage.</p></div></div>
+              <div class="step-div"></div>
+              <div class="hiw-step" data-step="1"><div class="step-n">2</div><div class="step-text"><h3>Quote is calculated automatically</h3><p>Approved rates, surcharges, local charges, and margin rules assembled into a full itemised quote. Every line traced and explained.</p></div></div>
+              <div class="step-div"></div>
+              <div class="hiw-step" data-step="2"><div class="step-n">3</div><div class="step-text"><h3>Your team reviews and approves</h3><p>Quote and reply draft presented together. One click to approve. Every action requires explicit human sign-off.</p></div></div>
+              <div class="step-div"></div>
+              <div class="hiw-step" data-step="3"><div class="step-n">4</div><div class="step-text"><h3>Booking created, documents generated</h3><p>Acceptance triggers a booking. HBL, commercial invoice, and packing list pre-populated from verified data. No re-entry.</p></div></div>
+              <div class="step-div"></div>
+              <div class="hiw-step" data-step="4"><div class="step-n">5</div><div class="step-text"><h3>Every carrier invoice is audited</h3><p>Line-by-line match against contracted rates. Overcharges flagged, disputes drafted.</p></div></div>
+            </div>
+            <div class="hiw-pips">
+              <div class="hiw-pip" data-pip="0"><div class="hiw-pip-fill"></div></div>
+              <div class="hiw-pip" data-pip="1"><div class="hiw-pip-fill"></div></div>
+              <div class="hiw-pip" data-pip="2"><div class="hiw-pip-fill"></div></div>
+              <div class="hiw-pip" data-pip="3"><div class="hiw-pip-fill"></div></div>
+              <div class="hiw-pip" data-pip="4"><div class="hiw-pip-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="hiw-visual">
+            <!-- Panel 0: Inbox -->
+            <div class="hiw-panel active" data-panel="0">
+              <div class="vis-card">
+                <div class="vis-header"><span class="vis-title">Inbox — classification</span><span class="vis-badge">Auto-routing active</span></div>
+                <div class="vis-body">
+                  <div class="v-inbox-row active"><div class="v-av" style="background:#e0f7fa;color:#0e7490">AW</div><div style="flex:1;min-width:0"><div class="v-from">Acme Worldwide</div><div class="v-sub">RFQ — 2×40HC SHA→LAX, FAK, mid-Oct</div></div><span class="v-tag t-rfq">RFQ</span></div>
+                  <div class="v-inbox-row" style="opacity:.55"><div class="v-av" style="background:#d1fae5;color:#065f46">MC</div><div style="flex:1;min-width:0"><div class="v-from">Maersk Rates</div><div class="v-sub">Oct rate sheet — Asia-US</div></div><span class="v-tag t-rate">Rates</span></div>
+                  <div class="v-inbox-row" style="opacity:.55"><div class="v-av" style="background:#fef3c7;color:#92400e">CO</div><div style="flex:1;min-width:0"><div class="v-from">COSCO Billing</div><div class="v-sub">Invoice #INV-2026-0891</div></div><span class="v-tag t-inv">Invoice</span></div>
+                  <div style="margin-top:18px;padding:16px 18px;background:var(--surface);border-radius:12px;border:1px solid var(--border)">
+                    <div style="font-size:11px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Active routing rules</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:7px">
+                      <span style="font-size:11px;font-weight:600;padding:4px 11px;border-radius:100px;background:#e0f7fa;color:#0e7490;border:1px solid #cffafe">RFQ → Quoting agent</span>
+                      <span style="font-size:11px;font-weight:600;padding:4px 11px;border-radius:100px;background:#d1fae5;color:#065f46;border:1px solid #a7f3d0">Rate sheet → Auto-ingest</span>
+                      <span style="font-size:11px;font-weight:600;padding:4px 11px;border-radius:100px;background:#fef3c7;color:#92400e;border:1px solid #fde68a">Invoice → Audit queue</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Panel 1: Quote -->
+            <div class="hiw-panel" data-panel="1">
+              <div class="vis-card">
+                <div class="vis-header"><span class="vis-title">Quote — Acme Worldwide</span><span class="vis-badge">Calculated in 12s</span></div>
+                <div class="vis-body">
+                  <div class="v-row hl"><span class="v-label">Route</span><span class="v-val">SHA → LAX (FCL)</span></div>
+                  <div class="v-row"><span class="v-label">Equipment</span><span class="v-val">2 × 40HC</span></div>
+                  <div class="v-row"><span class="v-label">Carrier</span><span class="v-val">Evergreen (PANM)</span></div>
+                  <div class="v-divider"></div>
+                  <div class="v-row"><span class="v-label">Ocean freight</span><span class="v-val">$3,200</span></div>
+                  <div class="v-row"><span class="v-label">BAF surcharge</span><span class="v-val">$440</span></div>
+                  <div class="v-row"><span class="v-label">THC (origin)</span><span class="v-val">$280</span></div>
+                  <div class="v-row"><span class="v-label">Margin (8%)</span><span class="v-val g">+$320</span></div>
+                  <div class="v-total"><span class="v-total-label">All-in per 40HC</span><span class="v-total-val">$4,320</span></div>
+                </div>
+              </div>
+            </div>
+            <!-- Panel 2: Approve -->
+            <div class="hiw-panel" data-panel="2">
+              <div class="vis-card">
+                <div class="vis-header"><span class="vis-title">Review &amp; approve</span><span class="vis-badge">Awaiting sign-off</span></div>
+                <div class="vis-body">
+                  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:20px">
+                    <div style="font-size:12px;color:var(--muted);margin-bottom:8px"><strong style="color:var(--navy)">To:</strong> operations@acmeworldwide.com</div>
+                    <div style="font-size:12px;color:var(--muted);margin-bottom:12px"><strong style="color:var(--navy)">Re:</strong> Quote — SHA → LAX, 2×40HC, Oct loading</div>
+                    <div style="font-size:13.5px;color:var(--mid);line-height:1.7">Dear Acme team, we are pleased to offer an all-in rate of <strong style="color:var(--navy)">USD 4,320 per 40HC</strong> via Evergreen, valid for October 2026 loading...</div>
+                  </div>
+                  <div class="v-row hl"><span class="v-label">Quoted rate</span><span class="v-val">$4,320 / 40HC</span></div>
+                  <div class="v-row"><span class="v-label">Margin</span><span class="v-val g">$320 (8.0%)</span></div>
+                  <div class="v-actions"><button class="v-btn v-btn-p">✓ Approve &amp; Send</button><button class="v-btn v-btn-g">Edit draft</button></div>
+                </div>
+              </div>
+            </div>
+            <!-- Panel 3: Documents -->
+            <div class="hiw-panel" data-panel="3">
+              <div class="vis-card">
+                <div class="vis-header"><span class="vis-title">Documents — BKG-2026-0441</span><span class="vis-badge">Auto-generated</span></div>
+                <div class="vis-body">
+                  <div class="doc-item">
+                    <svg class="doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+                    <span class="doc-name">House Bill of Lading (HBL)</span><span class="doc-stat ds-done">Generated</span>
+                  </div>
+                  <div class="doc-item">
+                    <svg class="doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><line x1="7" y1="8" x2="17" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/></svg>
+                    <span class="doc-name">Commercial Invoice</span><span class="doc-stat ds-done">Generated</span>
+                  </div>
+                  <div class="doc-item">
+                    <svg class="doc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
+                    <span class="doc-name">Packing List</span><span class="doc-stat ds-done">Generated</span>
+                  </div>
+                  <div class="doc-item">
+                    <svg class="doc-icon doc-icon-pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span class="doc-name">Certificate of Origin</span><span class="doc-stat ds-pend">Pending data</span>
+                  </div>
+                  <div style="margin-top:16px;padding:14px 18px;background:#f0fdff;border:1px solid var(--cyan-3);border-radius:12px;font-size:13px;color:#0e7490;line-height:1.6"><strong>3 of 4 documents</strong> generated without manual data entry.</div>
+                </div>
+              </div>
+            </div>
+            <!-- Panel 4: Audit -->
+            <div class="hiw-panel" data-panel="4">
+              <div class="vis-card">
+                <div class="vis-header"><span class="vis-title">Invoice audit — INV-2026-0891</span><span class="vis-badge" style="background:#fee2e2;color:#dc2626;border-color:#fecaca">2 discrepancies</span></div>
+                <div class="vis-body">
+                  <div class="audit-grid audit-head"><span>Charge</span><span>Billed</span><span>Contracted</span><span>Flag</span></div>
+                  <div class="audit-row-w ok"><div class="audit-grid"><span class="a-carrier">Ocean freight</span><span class="a-amt">$3,200</span><span class="a-amt">$3,200</span><span class="a-flag f-ok">✓ OK</span></div></div>
+                  <div class="audit-row-w over"><div class="audit-grid"><span class="a-carrier">THC (origin)</span><span class="a-amt">$620</span><span class="a-amt">$280</span><span class="a-diff over">+$340</span></div></div>
+                  <div class="audit-row-w ok"><div class="audit-grid"><span class="a-carrier">BAF</span><span class="a-amt">$440</span><span class="a-amt">$440</span><span class="a-flag f-ok">✓ OK</span></div></div>
+                  <div class="audit-row-w over"><div class="audit-grid"><span class="a-carrier">GRI surcharge</span><span class="a-amt">$380</span><span class="a-amt">$200</span><span class="a-diff over">+$180</span></div></div>
+                  <div class="v-total" style="margin-top:16px">
+                    <div><div class="v-total-label">Recoverable</div><div style="font-size:11px;color:#67e8f9;margin-top:3px">Dispute drafts ready</div></div>
+                    <span class="v-total-val">$520</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Capabilities ────────────────────────────────────── -->
+  <section class="capabilities" id="capabilities">
+    <div class="container">
+      <span class="eyebrow">Platform capabilities</span>
+      <h2>Supercharge your company with AI intelligence </h2>
+      <p class="lead">Streamline your operations with AI-powered tools that automate repetitive tasks, reduce errors, and improve efficiency.</p>
+      <div class="cap-grid">
+        <div class="cap-card">
+          <div class="cap-top" style="background:radial-gradient(ellipse at 15% 85%, rgba(6,182,212,0.30) 0%, transparent 55%), radial-gradient(ellipse at 85% 15%, rgba(14,116,144,0.20) 0%, transparent 55%), radial-gradient(ellipse at 55% 50%, rgba(103,232,249,0.18) 0%, transparent 65%), #f0fdff">
+            <div class="m-row hl"><div class="m-dot" style="background:#67e8f9"></div><div class="m-lines"><div class="m-line long"></div><div class="m-line short"></div></div><span class="m-badge mb-cyan">Draft ready</span></div>
+            <div class="m-row" style="opacity:.55"><div class="m-dot" style="background:#4ade80"></div><div class="m-lines"><div class="m-line med"></div><div class="m-line short"></div></div><span class="m-badge mb-green">Sent</span></div>
+            <div class="m-ai-bar"><div class="m-ai-bar-label">AI-drafted reply to Acme RFQ</div><div class="m-ai-bar-text">Dear Acme team, we are pleased to offer USD 4,320/40HC via Evergreen for October loading...</div><div style="display:flex;gap:6px;margin-top:8px"><div style="flex:1;padding:5px;background:var(--cyan);border-radius:5px;font-size:9px;font-weight:700;color:#fff;text-align:center">Approve &amp; Send</div><div style="flex:1;padding:5px;background:rgba(255,255,255,0.10);border-radius:5px;font-size:9px;color:rgba(255,255,255,0.55);text-align:center">Edit</div></div></div>
+          </div>
+          <div class="cap-body"><h3>Quotes drafted in minutes — around the clock</h3><p>The AI agent works 24/7, reading every incoming RFQ the moment it arrives. It calculates a full itemised quote from your live rate database and drafts a ready-to-send reply — day or night, no team member required until you click approve.</p></div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-top" style="background:radial-gradient(ellipse at 80% 80%, rgba(6,182,212,0.28) 0%, transparent 50%), radial-gradient(ellipse at 15% 15%, rgba(99,102,241,0.18) 0%, transparent 60%), radial-gradient(ellipse at 55% 45%, rgba(14,165,233,0.20) 0%, transparent 60%), #f8faff">
+            <div style="display:grid;grid-template-columns:1.6fr 0.9fr 0.9fr;gap:4px;padding:5px 8px;font-size:8px;font-weight:700;color:rgba(0,0,0,0.35);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px"><span>Charge</span><span>Billed</span><span>Status</span></div>
+            <div style="display:grid;grid-template-columns:1.6fr 0.9fr 0.9fr;gap:4px;padding:7px 8px;border-radius:6px;background:rgba(220,38,38,0.08);margin-bottom:4px;align-items:center"><span style="font-size:9.5px;color:rgba(0,0,0,0.70)">THC (origin)</span><span style="font-size:9.5px;color:#0f172a;font-weight:700">$620</span><span class="m-badge mb-red">+$340</span></div>
+            <div style="display:grid;grid-template-columns:1.6fr 0.9fr 0.9fr;gap:4px;padding:7px 8px;border-radius:6px;background:rgba(22,163,74,0.08);margin-bottom:4px;align-items:center"><span style="font-size:9.5px;color:rgba(0,0,0,0.70)">Ocean freight</span><span style="font-size:9.5px;color:#0f172a;font-weight:700">$3,200</span><span class="m-badge mb-green">✓ OK</span></div>
+            <div style="display:grid;grid-template-columns:1.6fr 0.9fr 0.9fr;gap:4px;padding:7px 8px;border-radius:6px;background:rgba(220,38,38,0.08);margin-bottom:4px;align-items:center"><span style="font-size:9.5px;color:rgba(0,0,0,0.70)">GRI surcharge</span><span style="font-size:9.5px;color:#0f172a;font-weight:700">$380</span><span class="m-badge mb-red">+$180</span></div>
+            <div class="m-divider"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:9px;color:rgba(0,0,0,0.40)">Recoverable this invoice</span><span style="font-size:15px;font-weight:900;color:#0f172a">$520</span></div>
+          </div>
+          <div class="cap-body"><h3>Recover lost revenue with automatic carrier invoice auditing</h3><p>Every carrier invoice matched line-by-line against contracted rates. Overcharges flagged, dispute correspondence drafted, recovery amounts tracked per carrier.</p></div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-top" style="background:radial-gradient(ellipse at 10% 20%, rgba(103,232,249,0.35) 0%, transparent 50%), radial-gradient(ellipse at 85% 85%, rgba(6,182,212,0.25) 0%, transparent 55%), radial-gradient(ellipse at 50% 55%, rgba(14,116,144,0.15) 0%, transparent 65%), #f0fdff">
+            <div class="m-approval-card"><div class="m-ap-row"><span>Route</span><span>SHA → LAX</span></div><div class="m-ap-row"><span>Rate</span><span>$4,320 / 40HC</span></div><div class="m-ap-row"><span>Margin</span><span>$320 (8.0%)</span></div><div class="m-ap-total"><span>All-in</span><span>$8,640 total</span></div><div class="m-ap-btns"><div class="m-ap-btn p">✓ Approve &amp; Send</div><div class="m-ap-btn g">Edit</div></div></div>
+            <div style="display:flex;align-items:center;gap:7px;padding:6px 10px;background:rgba(0,0,0,0.05);border-radius:8px;border:1px solid rgba(0,0,0,0.07)"><div style="width:6px;height:6px;border-radius:50%;background:#16a34a;flex-shrink:0"></div><span style="font-size:9.5px;color:rgba(0,0,0,0.45)">14 actions approved this week · 0 sent without review</span></div>
+          </div>
+          <div class="cap-body"><h3>Stay in full control. Every AI action requires your explicit sign-off</h3><p>No email leaves, no quote is sent, no document is released without human approval. The AI accelerates your team but never bypasses their judgement.</p></div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-top" style="background:radial-gradient(ellipse at 75% 15%, rgba(103,232,249,0.40) 0%, transparent 50%), radial-gradient(ellipse at 20% 80%, rgba(8,145,178,0.25) 0%, transparent 55%), radial-gradient(ellipse at 50% 50%, rgba(14,165,233,0.18) 0%, transparent 65%), #f0faff">
+            <div class="m-tbl-head" style="grid-template-columns:1.5fr 1fr 1fr 1fr"><span>Carrier / Route</span><span>20GP</span><span>40HC</span><span>Valid</span></div>
+            <div class="m-tbl-row" style="grid-template-columns:1.5fr 1fr 1fr 1fr"><span class="m-cell">Evergreen SHA-LAX</span><span class="m-cell v">$1,800</span><span class="m-cell v">$2,100</span><span class="m-cell g">Oct 31</span></div>
+            <div class="m-tbl-row" style="grid-template-columns:1.5fr 1fr 1fr 1fr"><span class="m-cell">Maersk SHA-LAX</span><span class="m-cell v">$1,950</span><span class="m-cell v">$2,280</span><span class="m-cell g">Oct 31</span></div>
+            <div class="m-tbl-row" style="grid-template-columns:1.5fr 1fr 1fr 1fr"><span class="m-cell">COSCO SHA-LAX</span><span class="m-cell v">$1,720</span><span class="m-cell v">$2,040</span><span class="m-cell a">Oct 15</span></div>
+            <div class="m-tbl-row" style="grid-template-columns:1.5fr 1fr 1fr 1fr"><span class="m-cell">CMA CGM SHA-LAX</span><span class="m-cell v">$2,100</span><span class="m-cell v">$2,450</span><span class="m-cell g">Nov 30</span></div>
+          </div>
+          <div class="cap-body"><h3>Quote from extracted carrier rates. Never from memory or stale spreadsheets</h3><p>Rate sheets from any carrier in any format parsed and loaded automatically. Validity windows tracked so quotes always use current, contracted rates.</p></div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-top" style="background:radial-gradient(ellipse at 85% 10%, rgba(6,182,212,0.28) 0%, transparent 50%), radial-gradient(ellipse at 10% 90%, rgba(99,102,241,0.20) 0%, transparent 55%), radial-gradient(ellipse at 50% 40%, rgba(8,145,178,0.22) 0%, transparent 60%), #f8f8ff">
+            <div class="m-doc-card"><div class="m-doc-title">Commercial Invoice — extracted fields</div><div class="m-field"><span class="m-field-label">Shipper</span><div class="m-field-val"></div></div><div class="m-field"><span class="m-field-label">Consignee</span><div class="m-field-val"></div></div><div class="m-field"><span class="m-field-label">Invoice no.</span><div class="m-field-val" style="max-width:80px"></div></div><div class="m-field"><span class="m-field-label">Total value</span><div class="m-field-val" style="max-width:65px"></div></div><div class="m-field"><span class="m-field-label">HS Code</span><div class="m-field-val" style="max-width:55px"></div></div></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:7px 10px;background:rgba(6,182,212,0.10);border:1px solid rgba(6,182,212,0.22);border-radius:7px"><span style="font-size:9px;color:rgba(0,0,0,0.45)">15 preset document types</span><span style="font-size:9px;font-weight:700;color:#0891b2">+ Custom templates</span></div>
+          </div>
+          <div class="cap-body"><h3>Process any freight document in seconds, not hours</h3><p>Configurable extraction schemas for commercial invoices, bills of lading, air waybills, packing lists, and more. Incoming documents structured automatically.</p></div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-top" style="background:radial-gradient(ellipse at 20% 25%, rgba(37,99,235,0.18) 0%, transparent 55%), radial-gradient(ellipse at 80% 75%, rgba(6,182,212,0.30) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(103,232,249,0.22) 0%, transparent 60%), #f0f8ff">
+            <div class="m-chat">
+              <div class="m-msg user">Show COSCO overcharges this quarter</div>
+              <div class="m-msg ai">Found 6 discrepancies totalling $2,840 — mostly THC and GRI overcharges across 4 invoices. Dispute drafts ready for review.</div>
+              <div class="m-msg user">Which lanes had highest margin last month?</div>
+              <div class="m-msg ai">SHA→LAX: 9.2% · SHA→LHR: 8.7% · HKG→LAX: 7.1%</div>
+            </div>
+          </div>
+          <div class="cap-body"><h3>Get instant operational answers in plain language without waiting for a report</h3><p>Ask anything in plain language: open disputes, margin by lane, overdue quotes, carrier performance. No dashboards to configure, no reports to build.</p></div>
+        </div>
+      </div>
+
+      <!-- Platform Modules — auto carousel -->
+      <div class="modules-section">
+        <span class="modules-label">Platform modules</span>
+        <div class="modules-carousel-wrap">
+          <div class="modules-carousel-track">
+            <!-- Set 1 (duplicated for infinite scroll) -->
+            <div class="carousel-set">
+              <div class="mod-card" data-n="01">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.18)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="11" cy="14" r="3"/><path d="m13.27 16.27 1.73 1.73"/></svg>
+                  </div>
+                </div>
+                <h3>Document Intelligence</h3>
+                <p>Reads, extracts, and validates any freight document. Configurable schemas for 15+ document types with cross-document validation.</p>
+              </div>
+              <div class="mod-card" data-n="02">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.18)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+                  </div>
+                </div>
+                <h3>Rate Management</h3>
+                <p>Live structured rate database fed by carrier emails and uploads. Validity tracking and surcharge management built in.</p>
+              </div>
+              <div class="mod-card" data-n="03">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.18)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  </div>
+                </div>
+                <h3>RFQ &amp; Quoting Engine</h3>
+                <p>Deterministic pricing from extracted RFQ to a full itemised quote. Every charge line traced with a complete audit trail.</p>
+              </div>
+              <div class="mod-card" data-n="04">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.22)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                  </div>
+                </div>
+                <h3>Audit Engine</h3>
+                <p>Carrier invoices matched line-by-line against contracted rates. Overcharges flagged, dispute correspondence drafted automatically.</p>
+              </div>
+              <div class="mod-card" data-n="05">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.20)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                  </div>
+                </div>
+                <h3>Document Generation</h3>
+                <p>HBL, commercial invoice, packing list and more — pre-populated from verified booking data. Zero manual re-entry.</p>
+              </div>
+              <div class="mod-card" data-n="06">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.18)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 9h5M9.5 12.5h3" stroke-linecap="round"/></svg>
+                  </div>
+                </div>
+                <h3>LLM Query</h3>
+                <p>Natural language interface across all freight data. Query margins by lane, carrier performance, and recovery trends in plain English.</p>
+              </div>
+            </div>
+            <!-- Set 2 (duplicate for seamless loop) -->
+            <div class="carousel-set">
+              <div class="mod-card" data-n="01">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.18)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="11" cy="14" r="3"/><path d="m13.27 16.27 1.73 1.73"/></svg>
+                  </div>
+                </div>
+                <h3>Document Intelligence</h3>
+                <p>Reads, extracts, and validates any freight document. Configurable schemas for 15+ document types with cross-document validation.</p>
+              </div>
+              <div class="mod-card" data-n="02">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.18)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+                  </div>
+                </div>
+                <h3>Rate Management</h3>
+                <p>Live structured rate database fed by carrier emails and uploads. Validity tracking and surcharge management built in.</p>
+              </div>
+              <div class="mod-card" data-n="03">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.18)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  </div>
+                </div>
+                <h3>RFQ &amp; Quoting Engine</h3>
+                <p>Deterministic pricing from extracted RFQ to a full itemised quote. Every charge line traced with a complete audit trail.</p>
+              </div>
+              <div class="mod-card" data-n="04">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.22)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                  </div>
+                </div>
+                <h3>Audit Engine</h3>
+                <p>Carrier invoices matched line-by-line against contracted rates. Overcharges flagged, dispute correspondence drafted automatically.</p>
+              </div>
+              <div class="mod-card" data-n="05">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.20)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                  </div>
+                </div>
+                <h3>Document Generation</h3>
+                <p>HBL, commercial invoice, packing list and more — pre-populated from verified booking data. Zero manual re-entry.</p>
+              </div>
+              <div class="mod-card" data-n="06">
+                <div class="mod-card-top">
+                  <div class="mod-icon-wrap" style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.18)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 9h5M9.5 12.5h3" stroke-linecap="round"/></svg>
+                  </div>
+                </div>
+                <h3>LLM Query</h3>
+                <p>Natural language interface across all freight data. Query margins by lane, carrier performance, and recovery trends in plain English.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Comparison ──────────────────────────────────────── -->
+  <section class="comparison" id="comparison">
+    <div class="container">
+      <span class="eyebrow">How we fit</span>
+      <h2>We don't replace your TMS.<br />We fix the gap it can't.</h2>
+      <p class="lead">Your TMS handles accounting and compliance. The commercial workflow still runs on email and spreadsheets. That's where we operate.</p>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;">
+      <div class="comp-table" style="min-width:480px">
+        <div class="comp-head"><div class="comp-hcell">Capability</div><div class="comp-hcell">TMS (CargoWise, Magaya)</div><div class="comp-hcell ours">Seekwise</div></div>
+        <div class="comp-row"><div class="comp-cell">Read emails and extract RFQ fields</div><div class="comp-cell"><span class="crs">✗</span> Manual entry required</div><div class="comp-cell ours"><span class="chk">✓</span> Automatic extraction</div></div>
+        <div class="comp-row"><div class="comp-cell">Quote from a live carrier rate database</div><div class="comp-cell"><span class="prt">~</span> Module exists, usually empty</div><div class="comp-cell ours"><span class="chk">✓</span> Auto-ingested, always current</div></div>
+        <div class="comp-row"><div class="comp-cell">Audit carrier invoices line-by-line</div><div class="comp-cell"><span class="crs">✗</span> Manual reconciliation</div><div class="comp-cell ours"><span class="chk">✓</span> Automated, every invoice</div></div>
+        <div class="comp-row"><div class="comp-cell">Draft customer email replies</div><div class="comp-cell"><span class="crs">✗</span> Not in scope</div><div class="comp-cell ours"><span class="chk">✓</span> AI drafts, human approves</div></div>
+        <div class="comp-row"><div class="comp-cell">Cross-check documents for discrepancies</div><div class="comp-cell"><span class="crs">✗</span> Manual process</div><div class="comp-cell ours"><span class="chk">✓</span> Automated cross-validation</div></div>
+        <div class="comp-row"><div class="comp-cell">Deploy without replacing current systems</div><div class="comp-cell"><span class="crs">✗</span> 12–18 month migration</div><div class="comp-cell ours"><span class="chk">✓</span> Overlay — no migration</div></div>
+        <div class="comp-row"><div class="comp-cell">Query operational data in plain language</div><div class="comp-cell"><span class="crs">✗</span> Fixed report templates</div><div class="comp-cell ours"><span class="chk">✓</span> Natural language queries</div></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA — floating card ──────────────────────────────── -->
+  <div class="cta-wrap" id="cta">
+    <div class="cta-card">
+      <div>
+        <h2>Ready to stop quoting<br />from spreadsheets?</h2>
+        <p>Works alongside your existing TMS. No migration, no IT project, no disruption to your team.</p>
+      </div>
+      <div class="cta-right">
+        <a href="#" class="btn-cta">Request a demo →</a>
+        <span class="cta-note">No commitment required</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Footer ──────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <a href="#" class="footer-logo"><img src="images/seekwise_logo_dark.png" alt="Seekwise" class="brand-logo" width="150" height="28" /></a>
+        <p class="footer-copy">© 2026 Seekwise. All rights reserved.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Security</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Parallax video ──────────────────────────────────── */
+    var heroVideo = document.getElementById('heroVideo');
+    var heroEl = document.getElementById('hero');
+
+    function updateParallax() {
+      var scrollY = window.scrollY;
+      var heroH = heroEl.offsetHeight;
+      if (scrollY <= heroH + 200) {
+        var move = scrollY * 0.42;
+        var scale = 1 + Math.min(scrollY / heroH * 0.08, 0.08);
+        heroVideo.style.transform = 'translateY(' + move + 'px) scale(' + scale + ')';
+      } else {
+        heroVideo.style.transform = '';
+      }
+    }
+
+    /* ── Scroll-driven HIW ──────────────────────────────── */
+    var steps   = Array.from(document.querySelectorAll('.hiw-step'));
+    var panels  = Array.from(document.querySelectorAll('.hiw-panel'));
+    var pips    = Array.from(document.querySelectorAll('.hiw-pip'));
+    var fills   = Array.from(document.querySelectorAll('.hiw-pip-fill'));
+    var current = 0;
+    var hiwSection = document.getElementById('how-it-works');
+
+    function goTo(n) {
+      if (n === current) return;
+      steps[current].classList.remove('active');
+      panels[current].classList.remove('active');
+      fills[current].style.width = '0%';
+      current = n;
+      steps[current].classList.add('active');
+      panels[current].classList.add('active');
+    }
+
+    function updateHIW() {
+      if (!hiwSection) return;
+      var rect     = hiwSection.getBoundingClientRect();
+      var sectionH = hiwSection.offsetHeight;
+      var vh       = window.innerHeight;
+      var scrolled = -rect.top;                       // px scrolled into section
+      var scrollable = sectionH - vh;                 // total scrollable distance
+
+      if (scrolled < 0 || scrollable <= 0) return;
+      if (scrolled > scrollable) scrolled = scrollable;
+
+      var progress  = scrolled / scrollable;          // 0 → 1
+      var rawStep   = progress * 5;
+      var stepIndex = Math.min(4, Math.floor(rawStep));
+      var stepPct   = (rawStep - stepIndex) * 100;    // 0–100 within current step
+
+      if (stepIndex !== current) goTo(stepIndex);
+
+      // Animate pip fill for the active step
+      fills[current].style.width = stepPct + '%';
+      // Fill completed steps fully
+      for (var i = 0; i < 5; i++) {
+        if (i < current) fills[i].style.width = '100%';
+        else if (i > current) fills[i].style.width = '0%';
+      }
+    }
+
+    // Manual step clicking
+    steps.forEach(function(step, i) {
+      step.addEventListener('click', function() { goTo(i); });
+    });
+    pips.forEach(function(pip, i) {
+      pip.addEventListener('click', function() { goTo(i); });
+    });
+
+    /* ── Combined scroll handler ─────────────────────────── */
+    window.addEventListener('scroll', function() {
+      updateParallax();
+      updateHIW();
+    }, { passive: true });
+
+    // Init
+    updateParallax();
+    updateHIW();
+
+    /* ── Stat cards scroll fade-in ───────────────────────── */
+    var dashStats = document.querySelectorAll('.dash-stat');
+    if ('IntersectionObserver' in window) {
+      var statObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('ds-visible');
+            statObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      dashStats.forEach(function(el) { statObserver.observe(el); });
+    } else {
+      dashStats.forEach(function(el) { el.classList.add('ds-visible'); });
+    }
+  </script>
+
+</body>
 </html>

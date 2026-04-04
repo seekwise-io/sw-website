@@ -1,0 +1,23 @@
+{
+  "name": "Seekwise",
+  "short_name": "Seekwise",
+  "start_url": "../",
+  "scope": "../",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon_light.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#0a1628",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}
